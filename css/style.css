@@ -783,16 +783,14 @@ h3 {
   padding: 24px var(--gutter) 40px;
 }
 @media (min-width: 900px) {
+  /* Desktop: one photo at a time, sized so a whole 3:4 photo fits the screen height; page centred */
   .pdp {
-    grid-template-columns: minmax(0, 1.7fr) minmax(380px, 1fr);
+    grid-template-columns: auto minmax(380px, 560px);
+    justify-content: center;
     align-items: start;
   }
-  /* Desktop: each photo fills the screen height; the next one peeks in from the right */
-  .gallery img {
-    flex: 0 0 auto;
-    width: auto;
-    height: calc(100svh - var(--header-h));
-    max-height: 1200px;
+  .gallery-wrap {
+    width: min(calc((100svh - var(--header-h)) * 0.75), 58vw, 900px);
   }
   .gallery-btn {
     display: grid;
