@@ -36,10 +36,8 @@
     { key: "outerwear", label: "Outerwear", href: "shop.html?cat=outerwear" },
     { key: "all", label: "Shop all", href: "shop.html" },
   ];
-  const infoNav = [
-    { key: "about", label: "About", href: "about.html" },
-    { key: "contact", label: "Contact", href: "contact.html" },
-  ];
+  // About lives in the footer only.
+  const infoNav = [{ key: "contact", label: "Contact", href: "contact.html" }];
   const link = (n, cls = "") => {
     const active = n.key === section || n.key === page;
     return `<a class="${cls}${active ? " is-active" : ""}" href="${n.href}"${active ? ' aria-current="page"' : ""}>${n.label}</a>`;
