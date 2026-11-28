@@ -77,6 +77,7 @@ On Windows (PowerShell), set them like this: `$env:PORT=3000; npm start`.
 | `Error: listen EADDRINUSE: address already in use 127.0.0.1:8000` | The server is already running in another terminal (stop it with Ctrl+C there), or another program uses port 8000. Start on another port: `PORT=8001 npm start` |
 | `node: command not found` or `npm: command not found` | Node.js isn't installed. See step 1 |
 | The address bar starts with `file://`, or the browser console shows "blocked by CORS policy" | You opened the HTML file directly instead of through the server. Use `http://localhost:8000` |
+| Dark mode resets to light when you go to another page | Firefox gives every page opened as a `file://` its own separate storage, so the choice made on one page can't be seen by the next. Open the site through the server (`http://localhost:8000`) and it's remembered across pages. Stick to one address: `localhost` and `127.0.0.1` count as different sites, each with its own saved choice |
 
 ### Run the tests
 
