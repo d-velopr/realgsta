@@ -159,9 +159,12 @@ h3 {
   background: var(--ink);
   color: var(--paper);
   border: 1px solid var(--ink);
+  border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.15s;
+  /* No gray tap box on phones (it shows as a rectangle over the round button) */
+  -webkit-tap-highlight-color: transparent;
 }
 .btn:hover {
   background: var(--btn-hover);
@@ -395,10 +398,40 @@ h3 {
   padding: 4px 0;
 }
 .drawer-info {
+  font-size: 16px;
+}
+.drawer-info summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.drawer-info summary::-webkit-details-marker {
+  display: none;
+}
+.drawer-info .chevron {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s;
+}
+.drawer-info details[open] .chevron {
+  transform: rotate(180deg);
+}
+.drawer-info-links {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-size: 16px;
+  padding: 14px 0 0;
   color: var(--mute);
 }
 .drawer a.is-active {
@@ -420,8 +453,48 @@ h3 {
   max-height: 980px;
   object-fit: cover;
 }
-.hero .hero-alt {
+.hero .hero-alt,
+.hero .hero-extra {
   display: none;
+}
+/* Phones: the three photos share one frame and slide on a 15s loop, each one
+   holding for 4s then sliding out over 1s. Every photo runs the same keyframes,
+   offset by a third of the cycle, so the next one enters as the current leaves:
+   front-2 -> front -> back. The photo with no offset (0s) shows first; -10s is
+   next, -5s is last. Desktop keeps its two-photo split. */
+@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    overflow: hidden;
+  }
+  .hero img {
+    grid-area: 1 / 1;
+    animation: hero-slide 15s ease-in-out infinite;
+    animation-delay: -5s;
+  }
+  .hero .hero-alt {
+    display: block;
+    animation-delay: -10s;
+  }
+  .hero .hero-extra {
+    display: block;
+    animation-delay: 0s;
+  }
+}
+@keyframes hero-slide {
+  0%,
+  26.667% {
+    transform: translateX(0);
+  }
+  33.333% {
+    transform: translateX(-100%);
+  }
+  33.343%,
+  93.333% {
+    transform: translateX(100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 .hero::after {
   content: "";
@@ -446,6 +519,9 @@ h3 {
   margin: 0 0 22px;
   font-size: 16px;
   max-width: 34ch;
+}
+.hero-copy > :last-child {
+  margin-bottom: 0;
 }
 @media (min-width: 768px) {
   .hero {
@@ -505,6 +581,16 @@ h3 {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     overflow: visible;
   }
+}
+/* "Shop All" button, tucked just under the hero */
+.shop-all-bar {
+  display: flex;
+  justify-content: center;
+  padding: 24px var(--gutter) 0;
+}
+/* Wide, but never past the screen edge */
+.shop-all-bar .btn {
+  width: min(100%, 320px);
 }
 .strip-tile {
   scroll-snap-align: start;
@@ -1111,6 +1197,19 @@ details[open] > summary .acc-icon::after {
   margin: 48px 0 0;
   font-size: 12px;
   color: var(--mute);
+}
+/* Phones and small tablets (wherever the menu button shows): just the logo and
+   the copyright line. The link columns live in the menu drawer instead. */
+@media (max-width: 899px) {
+  .footer-cols {
+    display: none;
+  }
+  .footer-brand {
+    margin-bottom: 12px;
+  }
+  .footer-legal {
+    margin-top: 0;
+  }
 }
 
 /* ---------- Motion preference ---------- */

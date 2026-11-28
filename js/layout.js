@@ -19,6 +19,7 @@
   icon.sun =
     '<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
   icon.moon = '<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>';
+  icon.chevron = '<svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
   window.ICONS = icon;
 
   // Which top-level section is this page in?
@@ -36,10 +37,20 @@
     { key: "outerwear", label: "Outerwear", href: "shop.html?cat=outerwear" },
     { key: "all", label: "Shop all", href: "shop.html" },
   ];
-  // About lives in the footer only.
+  // Header shows Contact only. The menu drawer tucks the help and legal pages under a
+  // "Read More" toggle (open by default when you're on one of them), since the footer hides
+  // its link columns on phones.
   const infoNav = [{ key: "contact", label: "Contact", href: "contact.html" }];
+  const drawerInfoNav = [
+    { key: "about", label: "About", href: "about.html" },
+    ...infoNav,
+    { key: "faq", label: "FAQ", href: "faq.html" },
+    { key: "", label: "Shipping and returns", href: "faq.html#shipping" },
+    { key: "terms", label: "Terms", href: "terms.html" },
+    { key: "privacy", label: "Privacy", href: "privacy.html" },
+  ];
   const link = (n, cls = "") => {
-    const active = n.key === section || n.key === page;
+    const active = !!n.key && (n.key === section || n.key === page);
     return `<a class="${cls}${active ? " is-active" : ""}" href="${n.href}"${active ? ' aria-current="page"' : ""}>${n.label}</a>`;
   };
 
@@ -71,9 +82,13 @@
         </div>
         <nav class="drawer-shop" aria-label="Shop">${shopNav.map((n) => link(n)).join("")}</nav>
         <nav class="drawer-info" aria-label="Info">
-          ${infoNav.map((n) => link(n)).join("")}
-          <a href="faq.html">FAQ</a>
-          ${igUrl ? `<a href="${igUrl}" target="_blank" rel="noopener">Instagram</a>` : ""}
+          <details${drawerInfoNav.some((n) => n.key && n.key === page) ? " open" : ""}>
+            <summary>Read More ${icon.chevron}</summary>
+            <div class="drawer-info-links">
+              ${drawerInfoNav.map((n) => link(n)).join("")}
+              ${igUrl ? `<a href="${igUrl}" target="_blank" rel="noopener">Instagram</a>` : ""}
+            </div>
+          </details>
         </nav>
       </div>
     </div>`;

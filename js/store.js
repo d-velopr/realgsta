@@ -60,7 +60,7 @@
     const left = document.getElementById("hats-left");
     if (left) {
       const n = hats.filter((p) => !isSoldOut(p)).length;
-      left.textContent = n === 0 ? "All sold. Follow along for the next drop." : `${n} of ${hats.length} still available.`;
+      left.textContent = n === 0 ? "All sold. Follow along for the next drop." : `${n} of ${hats.length} available now.`;
     }
   }
 
