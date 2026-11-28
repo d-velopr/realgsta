@@ -4,21 +4,89 @@ Static storefront for **realgsta.com**: hand-airbrushed G$tar trucker hats (each
 Plain HTML, CSS and JavaScript, served by a small Node.js server with no dependencies. No build step.
 Checkout is Stripe Payment Links.
 
-## Run it
+## Start the server
 
-Needs Node.js 18 or newer.
+### 1. Check you have Node.js
 
 ```bash
-npm start            # http://localhost:8000
-npm test             # server tests
+node --version
 ```
+
+You need **v18 or newer**. If the command isn't found, install Node.js from https://nodejs.org (the LTS version).
+There's nothing else to install: the server has no dependencies, so you don't need `npm install`.
+
+### 2. Start it
+
+From the project folder:
+
+```bash
+cd path/to/Slattson
+npm start
+```
+
+You'll see:
+
+```
+REALGSTA running at http://127.0.0.1:8000
+```
+
+`node server.js` does the same thing if you'd rather not use npm.
+
+### 3. Open the site
+
+Go to **http://localhost:8000** in your browser. Each page you load prints a line in the terminal, e.g.
+`GET /shop 200 1.2ms`.
+
+Leave the terminal open while you use the site. Edits to pages, CSS, JS or `js/catalog.js` show up when you refresh,
+with no restart needed.
+
+### 4. Stop it
+
+Press **Ctrl+C** in the terminal where it's running.
+
+### Open it on your phone
+
+To try the site on a real phone (swiping photos, the menu), start it so other devices on your wifi can reach it:
+
+```bash
+HOST=0.0.0.0 npm start
+```
+
+Find your computer's local IP address (`hostname -I` on Linux, `ipconfig getifaddr en0` on macOS, `ipconfig` on
+Windows), then open `http://<that IP>:8000` on a phone connected to the same wifi, e.g. `http://192.168.1.20:8000`.
+
+### Use a different port
+
+```bash
+PORT=3000 npm start
+```
+
+### Settings
 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `PORT` | `8000` | Port to listen on |
-| `HOST` | `127.0.0.1` | Address to bind. `HOST=0.0.0.0 npm start` lets a phone on the same wifi open the site at `http://<this computer's IP>:8000`, and is what most hosts (Render, Railway, Fly) need |
+| `HOST` | `127.0.0.1` | Address to listen on. `127.0.0.1` means only this computer can open the site. `0.0.0.0` lets other devices on your network in, and is what most hosts (Render, Railway, Fly) need |
 
-What the server does (`server.js`):
+On Windows (PowerShell), set them like this: `$env:PORT=3000; npm start`.
+
+### If it doesn't start
+
+| You see | What to do |
+| --- | --- |
+| `Error: listen EADDRINUSE: address already in use 127.0.0.1:8000` | The server is already running in another terminal (stop it with Ctrl+C there), or another program uses port 8000. Start on another port: `PORT=8001 npm start` |
+| `node: command not found` or `npm: command not found` | Node.js isn't installed. See step 1 |
+| The address bar starts with `file://`, or the browser console shows "blocked by CORS policy" | You opened the HTML file directly instead of through the server. Use `http://localhost:8000` |
+
+### Run the tests
+
+```bash
+npm test
+```
+
+### What the server does
+
+The code is in `server.js`.
 
 - Serves only the public site: the top-level `*.html` pages plus `css/`, `js/` and `img/`. Everything else in the
   repo (this README, `server.js`, `package.json`, `test/`, `.git`, any dotfile) is a 404.
