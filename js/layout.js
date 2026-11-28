@@ -66,7 +66,7 @@
       <div class="drawer-scrim" data-close></div>
       <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Menu">
         <div class="drawer-top">
-          <img class="logo" src="img/logo/gsta.png" alt="${S.name}" width="361" height="240">
+          <a class="brand" href="index.html"><img class="logo" src="img/logo/gsta.png" alt="${S.name} home" width="361" height="240"></a>
           <button class="icon-btn" type="button" aria-label="Close menu" data-close>${icon.close}</button>
         </div>
         <nav class="drawer-shop" aria-label="Shop">${shopNav.map((n) => link(n)).join("")}</nav>
