@@ -126,7 +126,7 @@ window.PRODUCTS = [
     category: "outerwear",
     price: 160, // PLACEHOLDER: set the real price (and match it in Stripe)
     oneOfOne: false,
-    images: ["puffer-back", "puffer-front", "puffer-front-2"],
+    images: ["puffer-front-2", "puffer-back", "puffer-front"],
     summary: "Black quilted puffer with hood. Plaid G-star on the front, plaid G$ across the back.",
     details: [
       "Quilted puffer with attached hood",

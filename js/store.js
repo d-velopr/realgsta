@@ -109,12 +109,22 @@
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", p.summary);
 
+    const total = p.images.length;
     const gallery = p.images
       .map(
         (n, i) =>
-          `<img src="${img(n)}" alt="${esc(p.name)}, photo ${i + 1} of ${p.images.length}" width="1200" height="1600"${i ? ' loading="lazy"' : ""}>`
+          `<img src="${img(n)}" alt="${esc(p.name)}, photo ${i + 1} of ${total}" width="1200" height="1600"${i ? ' loading="lazy"' : ""}>`
       )
       .join("");
+    const arrow = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+    const galleryControls =
+      total > 1
+        ? `<button class="gallery-btn prev" type="button" aria-label="Previous photo">${arrow("M15 5l-7 7 7 7")}</button>
+           <button class="gallery-btn next" type="button" aria-label="Next photo">${arrow("M9 5l7 7-7 7")}</button>
+           <div class="gallery-dots">${p.images
+             .map((_, i) => `<button type="button" aria-label="Show photo ${i + 1} of ${total}"></button>`)
+             .join("")}</div>`
+        : "";
 
     const sizes = p.sizes
       ? `<fieldset class="sizes">
@@ -135,7 +145,10 @@
 
     root.innerHTML = `
       <div class="pdp">
-        <div class="gallery">${gallery}</div>
+        <div class="gallery-wrap">
+          <div class="gallery" tabindex="0" role="region" aria-label="Photos of ${esc(p.name)}">${gallery}</div>
+          ${galleryControls}
+        </div>
         <div class="pdp-info">
           <nav class="crumbs" aria-label="Breadcrumb">
             <a href="shop.html">Shop all</a><span aria-hidden="true">/</span><a href="shop.html?cat=${p.category}">${CATEGORIES[p.category]}</a>
@@ -167,6 +180,63 @@
         <div class="section-head"><h2 id="related-title">You may also like</h2></div>
         <div class="grid" id="related-grid"></div>
       </section>`;
+
+    // Photo carousel: arrows and dots scroll to a photo; scrolling (swipe, trackpad, keys) updates them
+    const track = root.querySelector(".gallery");
+    const slides = [...track.querySelectorAll("img")];
+    const dots = [...root.querySelectorAll(".gallery-dots button")];
+    const prevBtn = root.querySelector(".gallery-btn.prev");
+    const nextBtn = root.querySelector(".gallery-btn.next");
+    let current = 0;
+    let target = null; // photo an arrow/dot is scrolling to; holds the dots steady mid-animation
+    let targetTimer;
+    const maxScroll = () => track.scrollWidth - track.clientWidth;
+    const slideX = (i) => Math.min(slides[i].offsetLeft - track.offsetLeft, maxScroll());
+    function goTo(i) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      current = target = i;
+      clearTimeout(targetTimer);
+      targetTimer = setTimeout(() => ((target = null), syncGallery()), 700);
+      track.scrollTo({ left: slideX(i) });
+      syncGallery();
+    }
+    function syncGallery() {
+      if (target !== null) {
+        current = target;
+      } else if (track.scrollLeft >= maxScroll() - 2) {
+        // At the far end the last photo may never reach the left edge (desktop peek), so count it as current
+        current = slides.length - 1;
+      } else {
+        let best = Infinity;
+        slides.forEach((s, i) => {
+          const d = Math.abs(slideX(i) - track.scrollLeft);
+          if (d < best) (best = d), (current = i);
+        });
+      }
+      dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
+      if (prevBtn) prevBtn.disabled = current === 0;
+      if (nextBtn) nextBtn.disabled = current === slides.length - 1;
+    }
+    if (slides.length > 1) {
+      prevBtn.addEventListener("click", () => goTo(current - 1));
+      nextBtn.addEventListener("click", () => goTo(current + 1));
+      dots.forEach((d, i) => d.addEventListener("click", () => goTo(i)));
+      track.addEventListener("scroll", syncGallery, { passive: true });
+      track.addEventListener("scrollend", () => {
+        target = null;
+        syncGallery();
+      });
+      // A finger or trackpad takes over from any arrow/dot animation
+      ["pointerdown", "wheel", "touchstart"].forEach((ev) =>
+        track.addEventListener(ev, () => (target = null), { passive: true })
+      );
+      track.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") (e.preventDefault(), goTo(current + 1));
+        if (e.key === "ArrowLeft") (e.preventDefault(), goTo(current - 1));
+      });
+      window.addEventListener("resize", syncGallery);
+      syncGallery();
+    }
 
     // Buy button state
     const btn = document.getElementById("buy");

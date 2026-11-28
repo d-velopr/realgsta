@@ -684,25 +684,100 @@ h3 {
 .pdp {
   display: grid;
 }
+/* Photo carousel: swipe on touch, arrows + dots on desktop */
+.gallery-wrap {
+  position: relative;
+  min-width: 0;
+}
 .gallery {
   display: flex;
   gap: 2px;
   overflow-x: auto;
   scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
 }
 .gallery::-webkit-scrollbar {
   display: none;
 }
+.gallery:focus-visible {
+  outline-offset: -2px;
+}
 .gallery img {
-  flex: 0 0 88%;
+  flex: 0 0 100%;
   aspect-ratio: 3 / 4;
   object-fit: cover;
   background: var(--wash);
   scroll-snap-align: start;
 }
-.gallery img:only-child {
-  flex-basis: 100%;
+.gallery-btn {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  display: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #000000;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.15s;
+}
+.gallery-btn svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.gallery-btn.prev {
+  left: 16px;
+}
+.gallery-btn.next {
+  right: 16px;
+}
+.gallery-btn:disabled {
+  opacity: 0;
+  pointer-events: none;
+}
+.gallery-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+.gallery-dots button {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.gallery-dots button::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.5);
+  transition: background-color 0.15s, transform 0.15s;
+}
+.gallery-dots button[aria-current="true"]::before {
+  background: #ffffff;
+  transform: scale(1.25);
 }
 .pdp-info {
   padding: 24px var(--gutter) 40px;
@@ -712,13 +787,15 @@ h3 {
     grid-template-columns: minmax(0, 1.7fr) minmax(380px, 1fr);
     align-items: start;
   }
-  .gallery {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    overflow: visible;
-  }
+  /* Desktop: each photo fills the screen height; the next one peeks in from the right */
   .gallery img {
-    width: 100%;
+    flex: 0 0 auto;
+    width: auto;
+    height: calc(100svh - var(--header-h));
+    max-height: 1200px;
+  }
+  .gallery-btn {
+    display: grid;
   }
   .pdp-info {
     position: sticky;
