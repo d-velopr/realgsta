@@ -24,6 +24,7 @@ const TYPES = {
   ".jpg": "image/jpeg",
   ".jpeg": "image/jpeg",
   ".webp": "image/webp",
+  ".mp4": "video/mp4",
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
@@ -119,10 +120,31 @@ function handle(req, res) {
     };
     if (req.headers["if-none-match"] === etag) return send(req, res, 304, headers);
 
-    headers["Content-Length"] = stat.size;
-    res.writeHead(200, { ...SECURITY_HEADERS, ...headers });
+    headers["Accept-Ranges"] = "bytes";
+
+    // Byte ranges (one per request): iPhone Safari needs these to play video.
+    let status = 200;
+    let start = 0;
+    let end = stat.size - 1;
+    const range = req.headers.range && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range.trim());
+    if (range && (range[1] || range[2])) {
+      if (range[1]) {
+        start = Number(range[1]);
+        if (range[2]) end = Math.min(Number(range[2]), stat.size - 1);
+      } else {
+        start = Math.max(stat.size - Number(range[2]), 0); // "bytes=-N": the last N bytes
+      }
+      if (start >= stat.size || start > end) {
+        return send(req, res, 416, { ...headers, "Content-Range": `bytes */${stat.size}` });
+      }
+      status = 206;
+      headers["Content-Range"] = `bytes ${start}-${end}/${stat.size}`;
+    }
+
+    headers["Content-Length"] = end - start + 1;
+    res.writeHead(status, { ...SECURITY_HEADERS, ...headers });
     if (req.method === "HEAD") return res.end();
-    fs.createReadStream(file)
+    fs.createReadStream(file, { start, end })
       .on("error", () => res.destroy())
       .pipe(res);
   });

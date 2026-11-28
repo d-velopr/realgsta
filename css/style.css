@@ -446,54 +446,29 @@ h3 {
   display: grid;
   background: #000000;
 }
-.hero img {
+.hero img,
+.hero video {
   width: 100%;
   height: calc(100svh - var(--header-h));
   min-height: 480px;
   max-height: 980px;
   object-fit: cover;
 }
-.hero .hero-alt,
-.hero .hero-extra {
+.hero .hero-alt {
   display: none;
 }
-/* Phones: the three photos share one frame and slide on a 15s loop, each one
-   holding for 4s then sliding out over 1s. Every photo runs the same keyframes,
-   offset by a third of the cycle, so the next one enters as the current leaves:
-   front-2 -> front -> back. The photo with no offset (0s) shows first; -10s is
-   next, -5s is last. Desktop keeps its two-photo split. */
-@media (max-width: 767px) and (prefers-reduced-motion: no-preference) {
-  .hero {
-    overflow: hidden;
-  }
-  .hero img {
-    grid-area: 1 / 1;
-    animation: hero-slide 15s ease-in-out infinite;
-    animation-delay: -5s;
-  }
-  .hero .hero-alt {
-    display: block;
-    animation-delay: -10s;
-  }
-  .hero .hero-extra {
-    display: block;
-    animation-delay: 0s;
-  }
+/* Hero video: the cream puffer turning, silent and looping. It takes the first photo's
+   place (full hero on phones, left half on desktop). With "reduce motion" on, the
+   photos show instead. */
+.hero video {
+  display: none;
 }
-@keyframes hero-slide {
-  0%,
-  26.667% {
-    transform: translateX(0);
+@media (prefers-reduced-motion: no-preference) {
+  .hero video {
+    display: block;
   }
-  33.333% {
-    transform: translateX(-100%);
-  }
-  33.343%,
-  93.333% {
-    transform: translateX(100%);
-  }
-  100% {
-    transform: translateX(0);
+  .hero > img:first-of-type {
+    display: none;
   }
 }
 .hero::after {

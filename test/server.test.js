@@ -141,3 +141,33 @@ test("pages revalidate; images can be cached", async () => {
   assert.match((await raw("/")).headers["cache-control"], /no-cache/);
   assert.match((await raw("/img/products/hat-blue.jpg")).headers["cache-control"], /max-age=\d+/);
 });
+
+test("serves video as video/mp4 and says it accepts ranges", async () => {
+  const res = await raw("/img/video/puffer-cream-turn.mp4", { method: "HEAD" });
+  assert.equal(res.status, 200);
+  assert.equal(res.headers["content-type"], "video/mp4");
+  assert.equal(res.headers["accept-ranges"], "bytes");
+});
+
+// iPhone Safari won't play a video unless the server answers byte-range requests with 206.
+test("answers a byte range with 206 and just those bytes", async () => {
+  const full = await raw("/img/video/puffer-cream-turn.mp4", { method: "HEAD" });
+  const size = Number(full.headers["content-length"]);
+  const res = await raw("/img/video/puffer-cream-turn.mp4", { method: "HEAD", headers: { Range: "bytes=0-1" } });
+  assert.equal(res.status, 206);
+  assert.equal(res.headers["content-length"], "2");
+  assert.equal(res.headers["content-range"], `bytes 0-1/${size}`);
+
+  const tail = await raw("/img/video/puffer-cream-turn.mp4", { method: "HEAD", headers: { Range: "bytes=-10" } });
+  assert.equal(tail.status, 206);
+  assert.equal(tail.headers["content-range"], `bytes ${size - 10}-${size - 1}/${size}`);
+
+  const open = await raw("/img/video/puffer-cream-turn.mp4", { method: "HEAD", headers: { Range: `bytes=${size - 5}-` } });
+  assert.equal(open.headers["content-range"], `bytes ${size - 5}-${size - 1}/${size}`);
+});
+
+test("refuses a range past the end with 416", async () => {
+  const res = await raw("/img/video/puffer-cream-turn.mp4", { headers: { Range: "bytes=999999999-" } });
+  assert.equal(res.status, 416);
+  assert.match(res.headers["content-range"], /^bytes \*\/\d+$/);
+});

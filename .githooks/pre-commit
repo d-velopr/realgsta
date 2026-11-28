@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
-# Strip GPS location from every image being committed, then re-stage it.
+# Strip GPS location from every image or video being committed, then re-stage it.
 # Enabled per clone with: git config core.hooksPath .githooks
 set -euo pipefail
 
 mapfile -d '' files < <(git diff --cached --name-only --diff-filter=ACMR -z -- \
   ':(icase)*.jpg' ':(icase)*.jpeg' ':(icase)*.png' ':(icase)*.heic' ':(icase)*.heif' \
-  ':(icase)*.webp' ':(icase)*.tif' ':(icase)*.tiff')
+  ':(icase)*.webp' ':(icase)*.tif' ':(icase)*.tiff' ':(icase)*.mov' ':(icase)*.mp4' ':(icase)*.m4v')
 [ "${#files[@]}" -eq 0 ] && exit 0
 
 "$(git rev-parse --show-toplevel)/scripts/strip-gps.sh" "${files[@]}"
