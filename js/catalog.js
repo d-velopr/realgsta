@@ -14,6 +14,7 @@
 
 window.SITE = {
   name: "REALGSTA",
+  titleName: "G$TA", // brand shown first in browser-tab titles: "G$TA | Shop all"
   url: "https://realgsta.com",
   currency: "USD",
 

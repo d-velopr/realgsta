@@ -69,7 +69,7 @@
     const cat = CATEGORIES[params.get("cat")] ? params.get("cat") : null;
     const title = cat ? CATEGORIES[cat] : "Shop all";
     const list = availableFirst(cat ? P.filter((p) => p.category === cat) : P);
-    document.title = `${title} | ${S.name}`;
+    document.title = `${S.titleName} | ${title}`;
 
     document.getElementById("shop-title").textContent = title;
     document.getElementById("shop-count").textContent = `${list.length} ${list.length === 1 ? "item" : "items"}`;
@@ -98,7 +98,7 @@
     const p = P.find((x) => x.id === params.get("id"));
 
     if (!p) {
-      document.title = `Product not found | ${S.name}`;
+      document.title = `${S.titleName} | Product not found`;
       root.innerHTML = `
         <div class="not-found">
           <h1>That product isn't here</h1>
@@ -109,7 +109,7 @@
     }
 
     const sold = isSoldOut(p);
-    document.title = `${p.name} | ${S.name}`;
+    document.title = `${S.titleName} | ${p.name}`;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute("content", p.summary);
 
