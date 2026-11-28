@@ -20,7 +20,7 @@ There's nothing else to install: the server has no dependencies, so you don't ne
 From the project folder:
 
 ```bash
-cd path/to/Slattson
+cd path/to/realgsta
 npm start
 ```
 
