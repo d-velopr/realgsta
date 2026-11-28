@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+
+# Full-size originals (iPhone photos carry GPS location). Kept local, not deployed.
+source-images/

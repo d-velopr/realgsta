@@ -691,6 +691,22 @@ h3 {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
+/* Section title inside the shop grid, e.g. "Limited Edition" above the puffers */
+.grid-heading {
+  grid-column: 1 / -1;
+  padding: 28px var(--gutter) 0;
+  font-size: clamp(26px, 3.6vw, 44px);
+  font-weight: 900;
+  font-stretch: 125%;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.16em;
+}
+.grid-heading:first-child {
+  padding-top: 0;
+}
 .card {
   display: block;
 }

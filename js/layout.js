@@ -34,6 +34,7 @@
 
   const shopNav = [
     { key: "hats", label: "Hats", href: "shop.html?cat=hats" },
+    { key: "hoodies", label: "Hoodies", href: "shop.html?cat=hoodies" },
     { key: "outerwear", label: "Outerwear", href: "shop.html?cat=outerwear" },
     { key: "all", label: "Shop all", href: "shop.html" },
   ];
@@ -101,6 +102,7 @@
         <div>
           <h2>Shop</h2>
           <a href="shop.html?cat=hats">Hats</a>
+          <a href="shop.html?cat=hoodies">Hoodies</a>
           <a href="shop.html?cat=outerwear">Outerwear</a>
           <a href="shop.html">Shop all</a>
         </div>

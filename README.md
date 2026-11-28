@@ -157,8 +157,10 @@ The terms and privacy text is a starting draft, not legal advice. Have it review
 
 ```
 server.js         Static site server (npm start)
-package.json      npm start / npm test scripts, no dependencies
+package.json      npm start / test / strip-gps / setup-hooks scripts, no dependencies
 test/             Server tests (node --test)
+scripts/strip-gps.sh   Removes GPS location from images (npm run strip-gps)
+.githooks/pre-commit   Runs strip-gps on every image you commit
 index.html        Home: puffer hero, six-hat strip
 shop.html         Product grid. ?cat=hats or ?cat=outerwear filters it
 product.html      Product page. ?id=<product id> picks the product
@@ -172,6 +174,8 @@ js/store.js       Renders the strip, grid, product page; contact form
 img/products/     Product photos (EXIF/GPS stripped)
 img/logo/         Gsta script logo
 img/fav/          Favicons (spray G-star)
+img/og-card.jpg   1200x630 link-preview card (og:image on every page)
+source-images/    Full-size originals: puffer/, hats/, logos/. Local only (in .gitignore)
 ```
 
 ## Design
@@ -182,7 +186,7 @@ everything else. The one loud element is the edge-to-edge strip of six hats on t
 
 ### Logo
 
-`img/logo/gsta.png` is the Gsta script (from `phonto(3).JPG`), cut out to a black-on-transparent PNG with its strokes
+`img/logo/gsta.png` is the Gsta script (from `source-images/logos/gsta-script-4.jpg`, originally `phonto(3).JPG`), cut out to a black-on-transparent PNG with its strokes
 slightly thickened so it holds up at header size. It's used in the header, the phone menu and the footer. In dark mode
 CSS inverts it to white (`.logo`). To swap it, replace the PNG with any black-on-transparent image.
 
@@ -194,8 +198,16 @@ paints by a short inline script in each page's `<head>`, so there's no white fla
 
 ## Photos
 
-Product photos are cropped to 3:4 around the product and re-saved without metadata, because iPhone photos carry GPS
-location. Keep doing that for new photos. For example:
+iPhone photos carry the GPS location they were taken at. Three things keep it off the site:
+
+- **Pre-commit hook.** `.githooks/pre-commit` strips GPS from every image in a commit and re-stages it, so a located
+  photo can't be committed. Git doesn't copy hooks when cloning, so run `npm run setup-hooks` once per clone.
+  It needs `exiftool` (`sudo apt install libimage-exiftool-perl`, or `brew install exiftool` on a Mac).
+- **`npm run strip-gps`.** Strips GPS from everything in `img/` and `source-images/` in place, without re-compressing
+  the photos. Run it after dropping new originals into `source-images/`, which git never sees. Pass file paths to
+  strip just those: `scripts/strip-gps.sh path/to/photo.jpg`.
+- **Re-saving.** Product photos are cropped to 3:4 around the product and re-saved, which drops all metadata.
+  For example:
 
 ```bash
 python3 - <<'PY'
@@ -209,7 +221,7 @@ PY
 
 ## Favicons
 
-The favicons are the spray-paint G-star logo (`GSTA SPRAY W_B.jpg`), cropped square on black.
+The favicons are the spray-paint G-star logo (`source-images/logos/g-star-spray.jpg`), cropped square on black.
 `img/fav/favicon-source.png` is the 512px master; the other PNGs and `favicon.ico` are resized from it.
 
 ## Not included yet
@@ -218,3 +230,7 @@ The favicons are the spray-paint G-star logo (`GSTA SPRAY W_B.jpg`), cropped squ
   Sessions, which can now be added as a route in `server.js`.
 - **Automatic sold-out.** The site learns a hat has sold when you set `soldOut: true`. Making that automatic needs a
   Stripe webhook route in `server.js` and somewhere to store stock.
+
+
+# SHORTCUT START SERVER 
+HOST=0.0.0.0 npm start

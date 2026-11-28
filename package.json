@@ -7,7 +7,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "strip-gps": "scripts/strip-gps.sh",
+    "setup-hooks": "git config core.hooksPath .githooks"
   },
   "engines": {
     "node": ">=18"

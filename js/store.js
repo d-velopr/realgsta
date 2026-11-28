@@ -7,7 +7,7 @@
   const page = document.body.dataset.page;
   const params = new URLSearchParams(location.search);
 
-  const CATEGORIES = { hats: "Hats", outerwear: "Outerwear" };
+  const CATEGORIES = { hats: "Hats", hoodies: "Hoodies", outerwear: "Outerwear" };
 
   const img = (name, small) => `img/products/${name}${small ? "-sm" : ""}.jpg`;
   const money = (n) =>
@@ -83,8 +83,12 @@
       })
       .join("");
 
+    // Puffers (outerwear) go last, under a "Limited Edition" heading that spans the grid.
+    const puffers = list.filter((p) => p.category === "outerwear");
+    const rest = list.filter((p) => p.category !== "outerwear");
     document.getElementById("shop-grid").innerHTML = list.length
-      ? list.map(card).join("")
+      ? rest.map(card).join("") +
+        (puffers.length ? `<h2 class="grid-heading">Limited Edition</h2>${puffers.map(card).join("")}` : "")
       : `<p class="empty">Nothing here right now. <a class="text-link" href="shop.html">See everything in the shop</a></p>`;
   }
 
