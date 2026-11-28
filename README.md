@@ -1,13 +1,35 @@
 # REALGSTA storefront
 
 Static storefront for **realgsta.com**: hand-airbrushed G$tar trucker hats (each one of one) and the G$tar puffer jacket.
-Plain HTML, CSS and JavaScript. No build step, no server, no dependencies. Checkout is Stripe Payment Links.
+Plain HTML, CSS and JavaScript, served by a small Node.js server with no dependencies. No build step.
+Checkout is Stripe Payment Links.
 
-Preview locally:
+## Run it
+
+Needs Node.js 18 or newer.
 
 ```bash
-python3 -m http.server 8000   # then open http://localhost:8000
+npm start            # http://localhost:8000
+npm test             # server tests
 ```
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `PORT` | `8000` | Port to listen on |
+| `HOST` | `127.0.0.1` | Address to bind. `HOST=0.0.0.0 npm start` lets a phone on the same wifi open the site at `http://<this computer's IP>:8000`, and is what most hosts (Render, Railway, Fly) need |
+
+What the server does (`server.js`):
+
+- Serves only the public site: the top-level `*.html` pages plus `css/`, `js/` and `img/`. Everything else in the
+  repo (this README, `server.js`, `package.json`, `test/`, `.git`, any dotfile) is a 404.
+- Clean URLs: `/shop` and `/shop/` serve `shop.html`. Query strings pass through (`/product.html?id=gstar-puffer`).
+- Unknown paths get `404.html` with a real 404 status, styled correctly at any depth.
+- Blocks path traversal and rejects anything but GET and HEAD.
+- Pages, CSS and JS revalidate on every load (cheap 304s via ETag), so edits show up immediately. Images cache for a day.
+- Sends `X-Content-Type-Options`, `Referrer-Policy` and `X-Frame-Options` headers, and logs one line per request.
+
+Open the site through the server, not by double-clicking the HTML files. Browsers restrict pages opened as `file://`
+(the favicon manifest, for one, is blocked there).
 
 ## Running the store: edit one file
 
@@ -65,6 +87,9 @@ The terms and privacy text is a starting draft, not legal advice. Have it review
 ## Structure
 
 ```
+server.js         Static site server (npm start)
+package.json      npm start / npm test scripts, no dependencies
+test/             Server tests (node --test)
 index.html        Home: puffer hero, six-hat strip, brand statement
 shop.html         Product grid. ?cat=hats or ?cat=outerwear filters it
 product.html      Product page. ?id=<product id> picks the product
@@ -121,6 +146,6 @@ The favicons are the spray-paint G-star logo (`GSTA SPRAY W_B.jpg`), cropped squ
 ## Not included yet
 
 - **A cart.** Payment Links sell one item per checkout. Buying several pieces in one order needs Stripe Checkout
-  Sessions and a small server or serverless function.
+  Sessions, which can now be added as a route in `server.js`.
 - **Automatic sold-out.** The site learns a hat has sold when you set `soldOut: true`. Making that automatic needs a
-  Stripe webhook and somewhere to store stock.
+  Stripe webhook route in `server.js` and somewhere to store stock.
