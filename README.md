@@ -159,7 +159,7 @@ The terms and privacy text is a starting draft, not legal advice. Have it review
 server.js         Static site server (npm start)
 package.json      npm start / npm test scripts, no dependencies
 test/             Server tests (node --test)
-index.html        Home: puffer hero, six-hat strip, brand statement
+index.html        Home: puffer hero, six-hat strip
 shop.html         Product grid. ?cat=hats or ?cat=outerwear filters it
 product.html      Product page. ?id=<product id> picks the product
 about.html  contact.html  faq.html  terms.html  privacy.html

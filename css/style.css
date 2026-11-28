@@ -541,27 +541,9 @@ h3 {
   color: var(--sold);
 }
 
-/* ---------- Home: statement ---------- */
-.statement {
-  display: grid;
-  gap: 24px;
-  margin-top: 72px;
-  padding: 56px var(--gutter) 72px;
-  border-top: 1px solid var(--line);
-}
-.statement h2 {
-  font-size: clamp(36px, 6vw, 80px);
-}
-.statement p {
-  margin: 0 0 20px;
-  max-width: 48ch;
-  font-size: 16px;
-}
-@media (min-width: 900px) {
-  .statement {
-    grid-template-columns: 1.2fr 1fr;
-    align-items: end;
-  }
+/* Space between the hat strip and the footer */
+.home-hats {
+  padding-bottom: 72px;
 }
 
 /* ---------- Shop ---------- */
