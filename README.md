@@ -1,128 +1,126 @@
-# Online Clothing Store Website — Template
+# REALGSTA storefront
 
-A static, Bootstrap 5 storefront template for clothing brands. All client-specific
-content has been replaced with `[TOKEN]` placeholders — search and replace them to
-brand a new site.
+Static storefront for **realgsta.com**: hand-airbrushed G$tar trucker hats (each one of one) and the G$tar puffer jacket.
+Plain HTML, CSS and JavaScript. No build step, no server, no dependencies. Checkout is Stripe Payment Links.
 
-## Quick start
-
-```bash
-# swap the brand name across every page
-grep -rl '\[BRAND_NAME\]' --include='*.html' . | xargs sed -i 's/\[BRAND_NAME\]/Acme Apparel/g'
-```
-
-Then work down the token table below. To find anything still unfilled:
+Preview locally:
 
 ```bash
-grep -rnoE '\[[A-Z_]+\]' --include='*.html' . | sort -u
+python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-## Placeholder tokens
+## Running the store: edit one file
+
+Everything about products lives in **`js/catalog.js`**: names, prices, photos, sizes, Stripe links and sold-out flags.
+The home page strip, the shop grid and every product page are built from it, so there are no per-product HTML files.
+
+### Add a new one-of-one hat
+
+1. Photograph it, then add `img/products/<slug>.jpg` (1200×1600, 3:4) and `<slug>-sm.jpg` (600×800).
+   Optional: a second photo as `<slug>-full.jpg` / `<slug>-full-sm.jpg`. This is shown on hover and in the gallery.
+2. In Stripe, create a Payment Link for it with **"Limit the number of payments" set to 1**, **collect shipping address**
+   turned on, your shipping rates added, and the after-payment redirect set to `https://realgsta.com/thanks.html`.
+3. Copy an existing hat entry in `catalog.js`, give it a new `id`, and paste the link into `checkout`.
+
+### When a hat sells
+
+Stripe turns the link off by itself after one payment, so it can't be bought twice. Then set `soldOut: true` on it in
+`catalog.js`. It goes grey, moves to the end of the shop, and shows "Sold out".
+
+### Puffer sizes
+
+The puffer has one Payment Link per size under `sizes`. Set `soldOut: true` on a size when it runs out. If every
+size is sold out, the whole product shows as sold out.
+
+### Safety net
+
+A product whose checkout link is still a `[PLACEHOLDER]` (or isn't an `https://` link) shows **"Checkout opens soon"**
+instead of a buy button. Nothing half-set-up can take money.
+
+## Placeholders to fill before launch
+
+Find anything still unfilled:
+
+```bash
+grep -rnoE '\[[A-Z_]+\]' --include='*.html' --include='*.js' .
+```
 
 | Token | Where | What to put |
 | --- | --- | --- |
-| `[BRAND_NAME]` | every page — `<title>`, nav logo alt, footer copyright, about/terms/privacy copy | The store's display name |
-| `[BRAND_SHORT_DESCRIPTION]` | product pages, Instagram follow block | One sentence describing the brand |
-| `[BRAND_TAGLINE]` | product pages, Instagram follow block | Short tagline / slogan |
-| `[SITE_DESCRIPTION]` | `<meta name="description">` on every page | SEO description |
-| `[SITE_KEYWORDS]` | `<meta name="keywords">` on every page | Comma-separated SEO keywords |
-| `[CONTACT_EMAIL]` | `privacy.html` | Support / enquiries address |
-| `[INSTAGRAM_HANDLE]` | header + footer social row, product pages | Instagram username only (no `@`) |
-| `[FACEBOOK_HANDLE]` | header + footer social row | Facebook page slug or `profile.php?id=…` |
-| `[X_HANDLE]` | header + footer social row | X/Twitter username only (no `@`) |
-| `[GA_MEASUREMENT_ID]` | `index.html` gtag snippet | Google Analytics 4 ID, e.g. `G-XXXXXXXXXX` |
-| `[FORM_ENDPOINT_URL]` | `index.html`, `contact.html`, `products.html` | POST endpoint for the newsletter/contact forms (this build used a Google Apps Script `…/exec` URL) |
-| `[PRODUCT_NAME]` | `inStock-pages/*.html`, `pre-orders-pages/*.html`, listing cards | Per-page product name — each page holds one product |
-| `[PRODUCT_DESCRIPTION]` | `pre-orders-pages/*.html` | Per-page product blurb |
-| `[COLLECTION_NAME]` | `about.html` collections grid | Collection / capsule name |
-| `[STRIPE_PAYMENT_LINK_S]` … `_M`, `_L`, `_XL`, `_XXL` | `inStock-pages/*.html` size selector script | One Stripe Payment Link per size (reuse the same URL for all five if sizing is handled inside Stripe) |
+| `[STRIPE_LINK_HAT_*]` | `js/catalog.js` | One Payment Link per hat, limited to 1 payment |
+| `[STRIPE_LINK_PUFFER_S]` … `_XXL` | `js/catalog.js` | One Payment Link per puffer size |
+| `price` values | `js/catalog.js` | **Currently placeholder prices ($45 hats, $160 puffer).** Set the real ones, and keep them matching Stripe. Stripe's price is what the customer actually pays. |
+| `[CONTACT_EMAIL]` | `js/catalog.js` | Support email. Shown on contact, terms and privacy |
+| `[INSTAGRAM_HANDLE]` | `js/catalog.js` | Username, no `@`. The Instagram icon and links only appear once this is set |
+| `[FORM_ENDPOINT_URL]` | `js/catalog.js` | POST endpoint for the contact form (e.g. a Google Apps Script `/exec` URL or Formspree) |
+| `[GA_MEASUREMENT_ID]` | `js/catalog.js` | Google Analytics 4 ID. Analytics stays off until it's set |
+| `[SHIP_FROM_LOCATION]`, `[PROCESSING_DAYS]` | `js/catalog.js` → `shipping` | Shown on every product page, the FAQ and the terms |
+| `[RETURN_POLICY]` | `js/catalog.js` → `returns` | Shown on every product page, the FAQ and the terms. Decide whether one-of-one hats are final sale |
+| `[PUFFER_FIT_NOTE]` | `faq.html` | How the puffer fits (true to size, runs big, etc.) |
+| `[BRAND_STORY]` | `about.html` | A few sentences on who makes REALGSTA and where |
+| `[TERMS_UPDATED_DATE]`, `[PRIVACY_UPDATED_DATE]` | `terms.html`, `privacy.html` | Date the policies were finalised |
 
-The GitHub icon in the social row still points at `https://github.com/d-velopr`
-(the developer's account, not the client's) — remove or repoint it per build.
+The terms and privacy text is a starting draft, not legal advice. Have it reviewed before launch.
 
 ## Structure
 
 ```
-index.html              Shop / home
-about.html              Brand story + collections
-discover.html           Category + product browse
-products.html           Mega-menu product index
-pre-orders.html         Pre-order listing
-contact.html            Contact form
-faq.html  terms.html  privacy.html  404.html
-inStock-pages/          One page per in-stock product (stock1–7)
-  full-template.html    Blank product page to copy for new products
-pre-orders-pages/       One page per pre-order product (pre-order1–4)
-css/style.css           Custom styles (Bootstrap overrides)
-js/script.js            Swiper sliders, product detail, qty controls
-img/                    Assets — see below
-vender/                 Bootstrap, jQuery, Remix Icon, Swiper
+index.html        Home: puffer hero, six-hat strip, brand statement
+shop.html         Product grid. ?cat=hats or ?cat=outerwear filters it
+product.html      Product page. ?id=<product id> picks the product
+about.html  contact.html  faq.html  terms.html  privacy.html
+thanks.html       Where Stripe sends buyers after paying
+404.html
+css/style.css     All styles
+js/catalog.js     Products + site settings (the file you edit)
+js/layout.js      Shared header, mobile menu, footer, analytics
+js/store.js       Renders the strip, grid, product page; contact form
+img/products/     Product photos (EXIF/GPS stripped)
+img/logo/         Gsta script logo
+img/fav/          Favicons (spray G-star)
 ```
 
-## Assets
+## Design
 
-Every page renders out of the box — no broken images. Two placeholder assets stand in
-for everything brand- or product-specific.
+The layout follows Reserved: white page, black type, big photos, a thin category nav and a quiet product page with a
+sticky buy panel. One typeface, Archivo (Google Fonts), at extra-wide black weight for headlines and normal width for
+everything else. The one loud element is the edge-to-edge strip of six hats on the home page.
 
-### The logo — `img/logo.svg`
+### Logo
 
-One file, used everywhere a brand mark appears: the navbar on all 22 pages, the
-`<link rel="icon">` fallback, the brand mark on product detail pages, and the avatar in
-the "Follow us on Instagram" block. Drop the client's logo in at this path and it
-propagates. It's a square-ish tile; the navbar renders it at 66px wide
-(`.osahan-nav .logo`) and product pages at 150px tall (`.product-page-logo`,
-`object-fit: contain`, so any aspect ratio is safe).
+`img/logo/gsta.png` is the Gsta script (from `phonto(3).JPG`), cut out to a black-on-transparent PNG with its strokes
+slightly thickened so it holds up at header size. It's used in the header, the phone menu and the footer. In dark mode
+CSS inverts it to white (`.logo`). To swap it, replace the PNG with any black-on-transparent image.
 
-### Favicons — `img/fav/`
+### Dark mode
 
-`img/fav/favicon-source.svg` is the source mark. The 24 PNGs and `favicon.ico` beside it
-are generated from it — edit the source, then regenerate:
+All colors are tokens on `:root` in `css/style.css`, redefined for dark mode. Dark mode follows the device setting
+until the visitor uses the switch in the header. Their choice is saved in `localStorage` and applied before the page
+paints by a short inline script in each page's `<head>`, so there's no white flash.
+
+## Photos
+
+Product photos are cropped to 3:4 around the product and re-saved without metadata, because iPhone photos carry GPS
+location. Keep doing that for new photos. For example:
 
 ```bash
 python3 - <<'PY'
-import cairosvg, glob, os, re
-from PIL import Image
-src = 'img/fav/favicon-source.svg'
-for p in sorted(glob.glob('img/fav/*.png')):
-    m = re.search(r'(\d+)x(\d+)', os.path.basename(p))
-    n = int(m.group(1)) if m else 192
-    cairosvg.svg2png(url=src, write_to=p, output_width=n, output_height=n)
-cairosvg.svg2png(url=src, write_to='/tmp/ico.png', output_width=256, output_height=256)
-Image.open('/tmp/ico.png').save('img/fav/favicon.ico',
-    sizes=[(16,16),(32,32),(48,48),(64,64),(128,128),(256,256)])
+from PIL import Image, ImageOps
+im = ImageOps.exif_transpose(Image.open("IMG_1234.jpg")).convert("RGB")
+# crop to 3:4 around the product first, then:
+im.thumbnail((1200, 1600)); im.save("img/products/hat-new.jpg", quality=80, optimize=True, progressive=True)
+im.thumbnail((600, 800));   im.save("img/products/hat-new-sm.jpg", quality=80, optimize=True, progressive=True)
 PY
 ```
 
-Also set `"name"` in `img/fav/manifest.json` (currently `[BRAND_NAME]`) and the
-`<TileColor>` in `img/fav/browserconfig.xml`.
+## Favicons
 
-### Imagery — `img/misc/na.png`
+The favicons are the spray-paint G-star logo (`GSTA SPRAY W_B.jpg`), cropped square on black.
+`img/fav/favicon-source.png` is the 512px master; the other PNGs and `favicon.ico` are resized from it.
 
-The "Not Available" blank-tee placeholder. Every image slot with no real asset points
-here, including four CSS backgrounds (`.hero-slider-one`, `.bg-collections`,
-`.bg-single-collection`, `.brand-header`). Find them all with:
+## Not included yet
 
-```bash
-grep -rn 'img/misc/na\.png' --include='*.html' --include='*.css' .
-```
-
-Real imagery already in the repo, safe to keep or replace:
-
-- `img/placeholders/` — 4 blank garment mockups, used on the home page
-- `img/pre-orders/` — 4 blank garment shots, used on `products.html`
-- `img/*-icon.svg`, `img/404.svg`, `img/done.svg` — generic UI illustrations
-
-## Checkout
-
-In-stock product pages wire the size radios to Stripe Payment Links in an inline
-`<script>` near the bottom of each page:
-
-```js
-const links = {
-  btnradio1ss: "[STRIPE_PAYMENT_LINK_S]",  // S
-  btnradio2ss: "[STRIPE_PAYMENT_LINK_M]",  // M
-  ...
-};
-```
-
-There is no cart or server — each size links straight out to Stripe.
+- **A cart.** Payment Links sell one item per checkout. Buying several pieces in one order needs Stripe Checkout
+  Sessions and a small server or serverless function.
+- **Automatic sold-out.** The site learns a hat has sold when you set `soldOut: true`. Making that automatic needs a
+  Stripe webhook and somewhere to store stock.

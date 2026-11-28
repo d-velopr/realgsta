@@ -1,394 +1,62 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
-    <title>[BRAND_NAME] | Contact</title>
-    <meta name="description" content="[SITE_DESCRIPTION]" />
-    <meta name="keywords" content="[SITE_KEYWORDS]" />
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="vender/bootstrap/css/bootstrap.min.css" />
-    <!-- Remix Icons -->
-    <link rel="stylesheet" href="vender/remixicon/remixicon.css" />
-    <!-- Swiper Slider Css -->
-    <link rel="stylesheet" href="vender/swiper-js/swiper-bundle.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Favicon and Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="57x57"
-      href="img/fav/apple-icon-57x57.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="60x60"
-      href="img/fav/apple-icon-60x60.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="72x72"
-      href="img/fav/apple-icon-72x72.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="76x76"
-      href="img/fav/apple-icon-76x76.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="img/fav/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="img/fav/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="img/fav/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="img/fav/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="img/fav/apple-icon-180x180.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/fav/android-icon-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="img/fav/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="img/fav/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="img/fav/favicon-16x16.png"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
     <link rel="manifest" href="img/fav/manifest.json" />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta
-      name="msapplication-TileImage"
-      content="img/fav/ms-icon-144x144.png"
-    />
-    <meta name="theme-color" content="#000000" />
-  </head>
-  <body>
-    <!-- navbar -->
-    <nav
-      class="navbar navbar-expand-lg osahan-nav p-0 border-bottom navbar-dark"
-    >
-      <div class="container-fluid px-3">
-        <a class="navbar-brand py-3 pe-3 border-end" href="index.html">
-          <img src="img/logo.svg" alt="logo" class="img-fluid logo" />
-        </a>
-
-        <!-- Nav Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 osahan-nav-navbar-nav">
-            <!-- Shop -->
-            <li class="nav-item">
-              <a class="nav-link text-uppercase" href="index.html">Shop</a>
-            </li>
-
-            <!-- Pre-Order -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="pre-orders.html"
-                id="pagesDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Pre-Order
-              </a>
-            </li>
-
-            <!-- Contact -->
-            <li class="nav-item">
-              <a
-                class="nav-link active text-uppercase"
-                href="contact.html"
-                id="linksDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Socials -->
-        <div class="col-md-4 text-end" style="margin-right: 10px">
-          <a
-            target="_blank"
-            href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-instagram-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-facebook-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://x.com/[X_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-twitter-fill fs-5"></i>
-          </a>
-          <!--
-          <a
-            target="_blank"
-            href="#"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-youtube-fill fs-5"></i>
-          </a>
-        --></div>
-
-        <!-- Mobile Toggle -->
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <i class="ri-menu-3-line text-dark"></i>
-        </button>
-      </div>
-    </nav>
-    <!-- Body -->
-    <div class="py-5">
-      <div class="container px-5">
-        <div class="rounded-3 py-5 px-md-5 mb-5">
-          <div class="text-center mb-5">
-            <div
-              class="feature bg-dark bg-gradient text-white rounded-3 mb-3 rounded-circle"
-            >
-              <i class="ri-mail-line"></i>
-            </div>
-            <h1 class="fw-bold">Contact Us Anytime</h1>
-            <p class="lead fw-normal text-white-50 mb-0">
-              [BRAND_NAME] Is Here To Help You With Any Questions Or Concerns
-            </p>
-          </div>
-          <div class="row gx-5 justify-content-center">
-            <div class="col-lg-8 col-xl-6">
-              <form
-                class="form-floating-space"
-                id="contactForm"
-                autocomplete="off"
-              >
-                <!-- Full Name -->
-                <div class="form-floating mb-3 rounded-0">
-                  <input
-                    class="form-control rounded-0"
-                    id="name"
-                    name="name"
-                    type="text"
-                    placeholder="Enter your name..."
-                    required
-                  />
-                  <label for="name">Full name</label>
-                </div>
-                <!-- Email Address -->
-                <div class="form-floating mb-3 rounded-0">
-                  <input
-                    class="form-control rounded-0"
-                    id="email"
-                    name="email"
-                    type="email"
-                    placeholder="name@example.com"
-                    required
-                  />
-                  <label for="email">Email address</label>
-                </div>
-                <!-- Phone Number -->
-                <div class="form-floating mb-3 rounded-0">
-                  <input
-                    class="form-control rounded-0"
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="(123) 456-7890"
-                    required
-                  />
-                  <label for="phone">Phone number</label>
-                </div>
-                <!-- Message -->
-                <div class="form-floating mb-3 rounded-0">
-                  <textarea
-                    class="form-control rounded-0"
-                    id="message"
-                    name="message"
-                    placeholder="Enter your message here..."
-                    style="height: 10rem"
-                    required
-                  ></textarea>
-                  <label for="message">Message</label>
-                </div>
-
-                <div
-                  class="d-none text-success text-center mb-3"
-                  id="submitSuccessMessage"
-                >
-                  <div class="fw-bolder">Form submission successful!</div>
-                </div>
-
-                <div
-                  class="d-none text-danger text-center mb-3"
-                  id="submitErrorMessage"
-                >
-                  Error sending message!
-                </div>
-
-                <div class="d-grid">
-                  <button
-                    class="btn btn-dark btn-hov2 fw-bold fs-7 rounded-0 shadow-none border-0 px-5 py-3 text-uppercase w-100"
-                    id="submitButton"
-                    type="submit"
-                  >
-                    Submit
-                  </button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="py-3 bg-white footer-copyright">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-8">
-            <span class="me-3 small"
-              >©2025 <b class="text-dark">[BRAND_NAME]</b>. All rights reserved
-            </span>
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="about.html"
-              >About</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="faq.html"
-              >FAQ</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="terms.html"
-              >Terms of Conditions</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="privacy.html"
-              >Privacy Policy</a
-            >
-          </div>
-          <div class="col-md-4 text-end hide-on-mobile">
-            <a
-              target="_blank"
-              href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-instagram-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-facebook-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://x.com/[X_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-twitter-fill fs-5"></i>
-            </a>
-            <!--
-            <a
-              target="_blank"
-              href="#"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-youtube-fill fs-5"></i>
-            </a>
-          -->
-            <a
-              target="_blank"
-              href="https://github.com/d-velopr"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-github-fill fs-5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
+    <meta name="theme-color" content="#ffffff" />
     <script>
-      const scriptURL =
-        "[FORM_ENDPOINT_URL]";
-      const form = document.getElementById("contactForm");
-      const successMsg = document.getElementById("submitSuccessMessage");
-      const errorMsg = document.getElementById("submitErrorMessage");
-
-      form.addEventListener("submit", (e) => {
-        e.preventDefault();
-        successMsg.classList.add("d-none");
-        errorMsg.classList.add("d-none");
-
-        const data = new FormData(form);
-        data.append("userAgent", navigator.userAgent || "");
-        data.append("referer", document.referrer || "");
-
-        fetch(scriptURL, { method: "POST", body: data })
-          .then((res) => {
-            if (!res.ok) throw new Error("Network error");
-            form.reset();
-            successMsg.classList.remove("d-none");
-          })
-          .catch((err) => {
-            console.error(err);
-            errorMsg.classList.remove("d-none");
-          });
-      });
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
+  </head>
+  <body data-page="contact">
+    <div id="site-header"></div>
 
-    <!-- Bootstrap Bundle Js -->
-    <script src="vender/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Js -->
-    <script src="js/script.js"></script>
+    <main id="main">
+      <div class="prose">
+        <h1>Contact</h1>
+        <p class="lede">Questions about an order, sizing or a custom piece? Send a message and we'll reply by email.</p>
+        <form class="form" id="contact-form" novalidate>
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+          <div class="field">
+            <label for="order">Order number <span class="hint">(if you have one)</span></label>
+            <input id="order" name="order" type="text" />
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <div>
+            <button class="btn" type="submit">Send message</button>
+          </div>
+          <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+        </form>
+        <p class="meta">Or email <span data-site="email"></span></p>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
   </body>
 </html>

@@ -1,403 +1,50 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
-    <title>[BRAND_NAME] | About</title>
-    <meta name="description" content="[SITE_DESCRIPTION]" />
-    <meta name="keywords" content="[SITE_KEYWORDS]" />
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="vender/bootstrap/css/bootstrap.min.css" />
-    <!-- Remix Icons -->
-    <link rel="stylesheet" href="vender/remixicon/remixicon.css" />
-    <!-- Swiper Slider Css -->
-    <link rel="stylesheet" href="vender/swiper-js/swiper-bundle.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Favicon and Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="57x57"
-      href="img/fav/apple-icon-57x57.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="60x60"
-      href="img/fav/apple-icon-60x60.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="72x72"
-      href="img/fav/apple-icon-72x72.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="76x76"
-      href="img/fav/apple-icon-76x76.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="img/fav/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="img/fav/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="img/fav/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="img/fav/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="img/fav/apple-icon-180x180.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/fav/android-icon-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="img/fav/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="img/fav/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="img/fav/favicon-16x16.png"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
     <link rel="manifest" href="img/fav/manifest.json" />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta
-      name="msapplication-TileImage"
-      content="img/fav/ms-icon-144x144.png"
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
   </head>
-  <body>
-    <!-- navbar -->
-    <nav
-      class="navbar navbar-expand-lg osahan-nav p-0 border-bottom navbar-dark"
-    >
-      <div class="container-fluid px-3">
-        <a class="navbar-brand py-3 pe-3 border-end" href="index.html">
-          <img src="img/logo.svg" alt="logo" class="img-fluid logo" />
-        </a>
+  <body data-page="about">
+    <div id="site-header"></div>
 
-        <!-- Nav Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 osahan-nav-navbar-nav">
-            <!-- Shop -->
-            <li class="nav-item">
-              <a class="nav-link active text-uppercase" href="index.html"
-                >Shop</a
-              >
-            </li>
+    <main id="main">
+      <div class="about-hero">
+        <img src="img/products/hat-yellow-sm.jpg" alt="Yellow G$tar trucker" width="600" height="800" />
+        <img src="img/products/puffer-front-sm.jpg" alt="G$tar puffer, front" width="600" height="800" />
+        <img src="img/products/hat-blue-sm.jpg" alt="Blue G$tar trucker" width="600" height="800" />
+        <img src="img/products/puffer-back-sm.jpg" alt="G$tar puffer, back" width="600" height="800" />
+      </div>
+      <article class="prose">
+        <h1>About REALGSTA</h1>
+        <p class="lede">REALGSTA makes small runs of streetwear, starting with hand-airbrushed truckers and the G$tar puffer.</p>
+        <p>Every trucker is painted by hand, one at a time. The fade, the script and the stars come out a little different on each one, so we sell each hat once and don't repeat it.</p>
+        <p>[BRAND_STORY]</p>
+        <h2>How drops work</h2>
+        <p>New pieces go up here first. One-of-one hats come off the site as soon as they sell. Outerwear is made in sizes S to XXL while stock lasts.</p>
+        <p><a class="btn" href="shop.html">Shop all</a></p>
+      </article>
+    </main>
 
-            <!-- Pre-Order -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="pre-orders.html"
-                id="pagesDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Pre-Order
-              </a>
-            </li>
-
-            <!-- Contact -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="contact.html"
-                id="linksDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Socials -->
-        <div class="col-md-4 text-end" style="margin-right: 10px">
-          <a
-            target="_blank"
-            href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-instagram-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-facebook-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://x.com/[X_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-twitter-fill fs-5"></i>
-          </a>
-          <!--
-          <a
-            target="_blank"
-            href="#"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-youtube-fill fs-5"></i>
-          </a>
-        --></div>
-
-        <!-- Mobile Toggle -->
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <i class="ri-menu-3-line text-dark"></i>
-        </button>
-      </div>
-    </nav>
-    <!-- Body -->
-    <header class="py-5 bg-black">
-      <div class="container px-4">
-        <div class="row justify-content-center">
-          <div class="col-lg-8">
-            <div class="text-center my-5">
-              <h1 class="display-4 fw-bold text-white mb-3">
-                What is [BRAND_NAME] ?
-              </h1>
-              <p class="lead fw-normal text-white-50 mb-4">
-                [BRAND_NAME] is a thoughtful essentials brand built for everyday
-                wear. We design pieces you actually reach for—soft tees, clean
-                silhouettes, and details that last. Our drops are intentionally
-                small and often available for pre-order so we can reduce waste,
-                keep quality high, and deliver a better fit and feel. It’s
-                simple: fewer pieces, more intention.
-              </p>
-              <a
-                class="btn btn-light btn-hov2 fw-bold fs-7 rounded-0 shadow-none border-0 px-5 py-3 text-uppercase mt-3"
-                href="#scroll-target"
-                >Read Our Story</a
-              >
-            </div>
-          </div>
-        </div>
-      </div>
-    </header>
-    <section class="py-5 bg-white" id="scroll-target">
-      <div class="container my-5">
-        <div class="row gx-5 align-items-center">
-          <div class="col-lg-6">
-            <img
-              class="img-fluid rounded-0 mb-5 mb-lg-0"
-              src="img/misc/na.png"
-              alt="..."
-            />
-          </div>
-          <div class="col-lg-6 ps-lg-5">
-            <div class="ps-lg-5">
-              <h2 class="fw-bold mb-3">Our Vision</h2>
-              <p class="lead fw-normal text-white-50 mb-0">
-                To make premium basics that help people buy less and love what
-                they own. We see a community where comfort, durability, and
-                responsible production all live together—timeless designs,
-                transparent practices, and products that stay in your rotation,
-                not in a landfill.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="py-5 bg-body-tertiary">
-      <div class="container my-5">
-        <div class="row gx-5 align-items-center">
-          <div class="col-lg-6 order-first order-lg-last">
-            <img
-              class="img-fluid rounded-0 mb-5 mb-lg-0"
-              src="img/misc/na.png"
-              alt="..."
-            />
-          </div>
-          <div class="col-lg-6">
-            <div class="pe-lg-5">
-              <h2 class="fw-bold mb-3">Our Mission</h2>
-              <p class="lead fw-normal text-white-50 mb-0">
-                Craft reliable, responsibly made essentials at fair prices—and
-                keep improving them with your feedback. We prioritize comfort,
-                fit, and longevity; favor small-batch production and
-                lower-impact materials; and back it all with clear sizing,
-                simple care, and responsive support. Every release is built to
-                work hard today and feel even better tomorrow.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-    <section class="py-5 bg-white">
-      <div class="container my-5">
-        <div class="text-center">
-          <h2 class="fw-bold">Collections</h2>
-          <p class="lead fw-normal text-white-50 mb-5">
-            Dedicated to quality, comfort, and success
-          </p>
-        </div>
-        <div
-          class="row gx-5 row-cols-1 row-cols-sm-2 row-cols-xl-4 justify-content-center"
-        >
-          <div class="col mb-4 mb-xl-0">
-            <div class="text-center">
-              <img
-                class="img-fluid rounded-circle mb-4 px-5"
-                src="img/misc/na.png"
-                alt="..."
-              />
-              <h5 class="fw-bold">Red Hoodie</h5>
-              <div class="text-white-50">[COLLECTION_NAME]</div>
-            </div>
-          </div>
-          <div class="col mb-4 mb-xl-0">
-            <div class="text-center">
-              <img
-                class="img-fluid rounded-circle mb-4 px-5"
-                src="img/misc/na.png"
-                alt="..."
-              />
-              <h5 class="fw-bold">Black Hoodie</h5>
-              <div class="text-white-50">[COLLECTION_NAME]</div>
-            </div>
-          </div>
-          <div class="col mb-4 mb-sm-0">
-            <div class="text-center">
-              <img
-                class="img-fluid rounded-circle mb-4 px-5"
-                src="img/misc/na.png"
-                alt="..."
-              />
-              <h5 class="fw-bold">Denim Jeans</h5>
-              <div class="text-white-50">[COLLECTION_NAME]</div>
-            </div>
-          </div>
-          <div class="col mb-1">
-            <div class="text-center">
-              <img
-                class="img-fluid rounded-circle mb-4 px-5"
-                src="img/misc/na.png"
-                alt="..."
-              />
-              <h5 class="fw-bold">Black T Shirt</h5>
-              <div class="text-white-50">[COLLECTION_NAME]</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <div class="py-3 bg-white footer-copyright">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-8">
-            <span class="me-3 small"
-              >©2025 <b class="text-dark">[BRAND_NAME]</b>. All rights reserved
-            </span>
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="about.html"
-              >About</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="faq.html"
-              >FAQ</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="terms.html"
-              >Terms of Conditions</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="privacy.html"
-              >Privacy Policy</a
-            >
-          </div>
-          <div class="col-md-4 text-end hide-on-mobile">
-            <a
-              target="_blank"
-              href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-instagram-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-facebook-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://x.com/[X_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-twitter-fill fs-5"></i>
-            </a>
-            <!--
-            <a
-              target="_blank"
-              href="#"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-youtube-fill fs-5"></i>
-            </a>
-          -->
-            <a
-              target="_blank"
-              href="https://github.com/d-velopr"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-github-fill fs-5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-    <!-- Bootstrap Bundle Js -->
-    <script src="vender/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Js -->
-    <script src="js/script.js"></script>
+    <div id="site-footer"></div>
   </body>
 </html>

@@ -1,578 +1,74 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
-    <title>[BRAND_NAME] | FAQ</title>
-    <meta name="description" content="[SITE_DESCRIPTION]" />
-    <meta name="keywords" content="[SITE_KEYWORDS]" />
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="vender/bootstrap/css/bootstrap.min.css" />
-    <!-- Remix Icons -->
-    <link rel="stylesheet" href="vender/remixicon/remixicon.css" />
-    <!-- Swiper Slider Css -->
-    <link rel="stylesheet" href="vender/swiper-js/swiper-bundle.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Favicon and Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="57x57"
-      href="img/fav/apple-icon-57x57.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="60x60"
-      href="img/fav/apple-icon-60x60.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="72x72"
-      href="img/fav/apple-icon-72x72.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="76x76"
-      href="img/fav/apple-icon-76x76.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="img/fav/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="img/fav/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="img/fav/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="img/fav/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="img/fav/apple-icon-180x180.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/fav/android-icon-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="img/fav/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="img/fav/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="img/fav/favicon-16x16.png"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>FAQ | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
     <link rel="manifest" href="img/fav/manifest.json" />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta
-      name="msapplication-TileImage"
-      content="img/fav/ms-icon-144x144.png"
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
   </head>
-  <body>
-    <!-- navbar -->
-    <nav
-      class="navbar navbar-expand-lg osahan-nav p-0 border-bottom navbar-dark"
-    >
-      <div class="container-fluid px-3">
-        <a class="navbar-brand py-3 pe-3 border-end" href="index.html">
-          <img src="img/logo.svg" alt="logo" class="img-fluid logo" />
-        </a>
+  <body data-page="faq">
+    <div id="site-header"></div>
 
-        <!-- Nav Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 osahan-nav-navbar-nav">
-            <!-- Shop -->
-            <li class="nav-item">
-              <a class="nav-link active text-uppercase" href="index.html"
-                >Shop</a
-              >
-            </li>
-
-            <!-- Pre-Order -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="pre-orders.html"
-                id="pagesDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Pre-Order
-              </a>
-            </li>
-
-            <!-- Contact -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="contact.html"
-                id="linksDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
+    <main id="main">
+      <div class="prose">
+        <h1>FAQ</h1>
+        <p class="lede">Shipping, returns and how one-of-one pieces work.</p>
+        <div class="accordion">
+          <details open>
+            <summary>Will a hat I missed come back?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>No. Each trucker is airbrushed by hand and sold once. We may paint new ones in a similar color, but they won't be the same hat.</p>
+          </details>
+          <details id="shipping">
+            <summary>How long does shipping take?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p data-site="shipping"></p>
+          </details>
+          <details id="returns">
+            <summary>What's the return policy?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p data-site="returns"></p>
+          </details>
+          <details>
+            <summary>What size are the hats?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>One size. They're truckers with an adjustable snap closure at the back.</p>
+          </details>
+          <details>
+            <summary>How does the puffer fit?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>[PUFFER_FIT_NOTE]</p>
+          </details>
+          <details>
+            <summary>How do I pay?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>Checkout runs on Stripe. You'll see the payment options available to you, like card, Apple Pay or Google Pay, on the checkout page.</p>
+          </details>
+          <details>
+            <summary>Can I change or cancel my order?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>If it hasn't shipped yet, <a href="contact.html">contact us</a> right away with your order number and we'll do what we can.</p>
+          </details>
+          <details>
+            <summary>How do I care for an airbrushed hat?<span class="acc-icon" aria-hidden="true"></span></summary>
+            <p>Spot clean with a damp cloth. Don't machine wash it or soak the front panel, or the paint can fade.</p>
+          </details>
         </div>
-
-        <!-- Socials -->
-        <div class="col-md-4 text-end" style="margin-right: 10px">
-          <a
-            target="_blank"
-            href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-instagram-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-facebook-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://x.com/[X_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-twitter-fill fs-5"></i>
-          </a>
-          <!--
-          <a
-            target="_blank"
-            href="#"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-youtube-fill fs-5"></i>
-          </a>
-        --></div>
-
-        <!-- Mobile Toggle -->
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <i class="ri-menu-3-line text-dark"></i>
-        </button>
+        <p class="meta">Still stuck? <a href="contact.html">Send us a message</a>.</p>
       </div>
-    </nav>
-    <!-- Body -->
-    <div class="py-5">
-      <div class="container px-5">
-        <div class="rounded-3 py-5 px-md-5">
-          <div class="text-center mb-5">
-            <div
-              class="feature bg-dark bg-gradient text-white rounded-3 mb-3 rounded-circle"
-            >
-              <i class="ri-questionnaire-line"></i>
-            </div>
-            <h1 class="fw-bold">Frequently Asked Questions</h1>
-            <p class="lead fw-normal mb-0">How can we help you?</p>
-          </div>
-          <div class="row gx-5 justify-content-center">
-            <div class="col-lg-9 col-xl-8">
-              <div
-                class="accordion rounded-0 overflow-hidden p-2 bg-white"
-                id="accordionExample"
-              >
-                <!-- FAQ 1 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingOne">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseOne"
-                      aria-expanded="true"
-                      aria-controls="collapseOne"
-                    >
-                      Ordering & Shipping
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseOne"
-                    class="accordion-collapse collapse show rounded-0"
-                    aria-labelledby="headingOne"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: How long does shipping usually take?</strong
-                        ><br />
-                        A: Standard shipping typically takes 5–7 business days.
-                        Expedited options are available at checkout if you need
-                        your order sooner.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+    </main>
 
-                <!-- FAQ 2 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingTwo">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseTwo"
-                      aria-expanded="false"
-                      aria-controls="collapseTwo"
-                    >
-                      Return Policy
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseTwo"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: What is the return policy?</strong><br />
-                        A: We accept returns within 15 days of delivery as long
-                        as items are unused and in their original packaging.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingThree">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseThree"
-                      aria-expanded="false"
-                      aria-controls="collapseThree"
-                    >
-                      Payment
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseThree"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingThree"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: What payment methods do you accept?</strong
-                        ><br />
-                        A: We accept major credit/debit cards, PayPal, and other
-                        secure payment options listed at checkout.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFour">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFour"
-                      aria-expanded="false"
-                      aria-controls="collapseFour"
-                    >
-                      Sizing
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFour"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFour"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: How do I know which size will fit me?</strong
-                        ><br />
-                        A: Each product page includes a size guide. If you’re
-                        between sizes, we recommend sizing up for a more
-                        comfortable fit.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFive">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFive"
-                      aria-expanded="false"
-                      aria-controls="collapseFive"
-                    >
-                      Sustainability
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFive"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFive"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: Are your products eco-friendly?</strong
-                        ><br />
-                        A: Yes, we prioritize sustainable materials and
-                        responsible production practices whenever possible.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 6 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSix">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSix"
-                      aria-expanded="false"
-                      aria-controls="collapseSix"
-                    >
-                      Orders
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSix"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSix"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong
-                          >Q: Can I change or cancel my order after placing
-                          it?</strong
-                        ><br />
-                        A: If your order hasn’t shipped yet, contact us
-                        immediately and we’ll do our best to update or cancel
-                        it.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 7 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSeven">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSeven"
-                      aria-expanded="false"
-                      aria-controls="collapseSeven"
-                    >
-                      Discounts & Promos
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSeven"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSeven"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong
-                          >Q: Do you offer discounts or promo codes?</strong
-                        ><br />
-                        A: Yes, sign up for our newsletter to receive special
-                        offers, promotions, and early access to drops.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 8 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingEight">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseEight"
-                      aria-expanded="false"
-                      aria-controls="collapseEight"
-                    >
-                      Product Care
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseEight"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingEight"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: How should I care for my items?</strong
-                        ><br />
-                        A: We recommend checking the care instructions on the
-                        label. Generally, cold wash and air drying help preserve
-                        quality.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- FAQ 9 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingNine">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseNine"
-                      aria-expanded="false"
-                      aria-controls="collapseNine"
-                    >
-                      Contact
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseNine"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingNine"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="m-0">
-                        <strong>Q: How can I reach customer support?</strong
-                        ><br />
-                        A: You can contact us via the form on our site or email
-                        us directly at [your support email]. We’ll respond
-                        within 24–48 hours.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="py-3 bg-white footer-copyright">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-8">
-            <span class="me-3 small"
-              >©2025 <b class="text-dark">[BRAND_NAME]</b>. All rights reserved
-            </span>
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="about.html"
-              >About</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="faq.html"
-              >FAQ</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="terms.html"
-              >Terms of Conditions</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="privacy.html"
-              >Privacy Policy</a
-            >
-          </div>
-          <div class="col-md-4 text-end hide-on-mobile">
-            <a
-              target="_blank"
-              href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-instagram-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-facebook-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://x.com/[X_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-twitter-fill fs-5"></i>
-            </a>
-            <!--
-            <a
-              target="_blank"
-              href="#"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-youtube-fill fs-5"></i>
-            </a>
-          -->
-            <a
-              target="_blank"
-              href="https://github.com/d-velopr"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-github-fill fs-5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bootstrap Bundle Js -->
-    <script src="vender/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Js -->
-    <script src="js/script.js"></script>
+    <div id="site-footer"></div>
   </body>
 </html>

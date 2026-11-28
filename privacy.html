@@ -1,697 +1,77 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
-    <title>[BRAND_NAME] | Privacy Policy</title>
-    <meta name="description" content="[SITE_DESCRIPTION]" />
-    <meta name="keywords" content="[SITE_KEYWORDS]" />
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="vender/bootstrap/css/bootstrap.min.css" />
-    <!-- Remix Icons -->
-    <link rel="stylesheet" href="vender/remixicon/remixicon.css" />
-    <!-- Swiper Slider Css -->
-    <link rel="stylesheet" href="vender/swiper-js/swiper-bundle.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Favicon and Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="57x57"
-      href="img/fav/apple-icon-57x57.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="60x60"
-      href="img/fav/apple-icon-60x60.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="72x72"
-      href="img/fav/apple-icon-72x72.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="76x76"
-      href="img/fav/apple-icon-76x76.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="img/fav/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="img/fav/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="img/fav/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="img/fav/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="img/fav/apple-icon-180x180.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/fav/android-icon-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="img/fav/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="img/fav/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="img/fav/favicon-16x16.png"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
     <link rel="manifest" href="img/fav/manifest.json" />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta
-      name="msapplication-TileImage"
-      content="img/fav/ms-icon-144x144.png"
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
   </head>
-  <body>
-    <!-- navbar -->
-    <nav
-      class="navbar navbar-expand-lg osahan-nav p-0 border-bottom navbar-dark"
-    >
-      <div class="container-fluid px-3">
-        <a class="navbar-brand py-3 pe-3 border-end" href="index.html">
-          <img src="img/logo.svg" alt="logo" class="img-fluid logo" />
-        </a>
+  <body data-page="privacy">
+    <div id="site-header"></div>
 
-        <!-- Nav Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 osahan-nav-navbar-nav">
-            <!-- Shop -->
-            <li class="nav-item">
-              <a class="nav-link active text-uppercase" href="index.html"
-                >Shop</a
-              >
-            </li>
+    <main id="main">
+      <article class="prose">
+        <h1>Privacy policy</h1>
+        <p class="meta">Last updated: [PRIVACY_UPDATED_DATE]</p>
+        <p>This policy explains what REALGSTA ("we", "us") collects when you visit realgsta.com, buy from us or contact us, why we collect it, and what you can do about it. It isn't legal advice; have it reviewed for your business and location.</p>
+        <h2>What we collect</h2>
+        <ul>
+          <li><strong>Order details:</strong> your name, email, shipping and billing address, and what you bought. Payments are handled by Stripe; we never see or store your full card number.</li>
+          <li><strong>Messages:</strong> whatever you send through the contact form or by email.</li>
+          <li><strong>Usage data:</strong> pages viewed, device and browser type, approximate location and referring site, if analytics is turned on.</li>
+        </ul>
+        <h2>How we use it</h2>
+        <ul>
+          <li>To process, ship and support your order.</li>
+          <li>To send order confirmations and shipping updates.</li>
+          <li>To run and improve the site, and to prevent fraud.</li>
+          <li>With your consent, to send news about drops. You can opt out at any time.</li>
+        </ul>
+        <h2>Cookies</h2>
+        <p>This site doesn't use a shopping cart or accounts. If analytics is turned on, Google Analytics sets cookies to measure traffic. Stripe sets its own cookies on the checkout page to process payment and prevent fraud. You can block cookies in your browser settings.</p>
+        <h2>Who we share it with</h2>
+        <ul>
+          <li><strong>Service providers:</strong> payment (Stripe), shipping carriers, analytics and hosting, only as far as they need it to do their job.</li>
+          <li><strong>Legal and safety:</strong> when the law requires it, or to protect our rights and safety.</li>
+          <li><strong>Business transfer:</strong> if REALGSTA is sold or merged.</li>
+        </ul>
+        <p>We don't sell your personal information.</p>
+        <h2>How long we keep it</h2>
+        <p>Only as long as we need it for the purposes above, including tax and accounting records. Then we delete or anonymize it.</p>
+        <h2>Your rights</h2>
+        <ul>
+          <li>Ask to see, correct or delete your personal information.</li>
+          <li>Opt out of marketing emails.</li>
+          <li>California residents have rights under the CCPA/CPRA, including the right to know, delete, correct and opt out of selling or sharing.</li>
+          <li>EU and UK residents have rights under the GDPR, including the right to complain to a supervisory authority.</li>
+        </ul>
+        <h2>Security</h2>
+        <p>We use reasonable safeguards to protect your information. No method of sending or storing data is completely secure.</p>
+        <h2>Children</h2>
+        <p>This site isn't directed at children under 13, and we don't knowingly collect their data.</p>
+        <h2>Changes and contact</h2>
+        <p>We'll post any changes here with a new date. Questions or requests: <span data-site="email"></span></p>
+      </article>
+    </main>
 
-            <!-- Pre-Order -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="pre-orders.html"
-                id="pagesDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Pre-Order
-              </a>
-            </li>
-
-            <!-- Contact -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="contact.html"
-                id="linksDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Socials -->
-        <div class="col-md-4 text-end" style="margin-right: 10px">
-          <a
-            target="_blank"
-            href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-instagram-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-facebook-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://x.com/[X_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-twitter-fill fs-5"></i>
-          </a>
-          <!--
-          <a
-            target="_blank"
-            href="#"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-youtube-fill fs-5"></i>
-          </a>
-        --></div>
-
-        <!-- Mobile Toggle -->
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <i class="ri-menu-3-line text-dark"></i>
-        </button>
-      </div>
-    </nav>
-    <!-- Body -->
-    <div class="py-5">
-      <div class="container px-5">
-        <div class="rounded-3 py-5 px-md-5">
-          <div class="text-center mb-5">
-            <div
-              class="feature bg-dark bg-gradient text-white rounded-3 mb-3 rounded-circle"
-            >
-              <i class="ri-questionnaire-line"></i>
-            </div>
-            <h1 class="fw-bold">Privacy Policy</h1>
-            <p class="lead fw-normal mb-0">
-              Your privacy matters to us. This policy explains what we collect,
-              why we collect it, and how you can control it.
-            </p>
-            <p class="text-muted mt-2 mb-0">
-              <small>Last updated: October 2, 2025</small>
-            </p>
-          </div>
-          <div class="row gx-5 justify-content-center">
-            <div class="col-lg-9 col-xl-8">
-              <div
-                class="accordion rounded-0 overflow-hidden p-2 bg-white"
-                id="accordionExample"
-              >
-                <!-- 1: Overview -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingOne">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseOne"
-                      aria-expanded="true"
-                      aria-controls="collapseOne"
-                    >
-                      1. Overview
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseOne"
-                    class="accordion-collapse collapse show rounded-0"
-                    aria-labelledby="headingOne"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        This Privacy Policy explains how
-                        <strong>[BRAND_NAME]</strong> (“we,” “us,” or “our”)
-                        collects, uses, shares, and safeguards personal
-                        information when you visit our website, purchase
-                        products, or interact with us. By using our site, you
-                        agree to this Policy.
-                      </p>
-                      <p class="mb-0">
-                        <em
-                          >Not legal advice—consider consulting counsel to
-                          tailor this to your business and location.</em
-                        >
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 2: Information We Collect -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingTwo">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseTwo"
-                      aria-expanded="false"
-                      aria-controls="collapseTwo"
-                    >
-                      2. Information We Collect
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseTwo"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <ul class="mb-0">
-                        <li>
-                          <strong>Identifiers:</strong> name, email, phone,
-                          shipping/billing address, account details.
-                        </li>
-                        <li>
-                          <strong>Order & Payment Data:</strong> items
-                          purchased, transaction totals (payments processed by
-                          our providers; we don’t store full card numbers).
-                        </li>
-                        <li>
-                          <strong>Usage Data:</strong> pages viewed,
-                          interactions, device/browser, approximate location,
-                          referrer.
-                        </li>
-                        <li>
-                          <strong>Communications:</strong> messages you send us
-                          (support, reviews, forms).
-                        </li>
-                        <li>
-                          <strong>Cookies/Tracking:</strong> explained below.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 3: How We Use Information -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingThree">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseThree"
-                      aria-expanded="false"
-                      aria-controls="collapseThree"
-                    >
-                      3. How We Use Your Information
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseThree"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingThree"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <ul class="mb-0">
-                        <li>
-                          Process and deliver orders; provide customer support.
-                        </li>
-                        <li>
-                          Operate, maintain, and improve our website and
-                          offerings.
-                        </li>
-                        <li>
-                          Send transactional emails (order confirmations,
-                          shipping updates).
-                        </li>
-                        <li>
-                          Personalize content and measure site
-                          performance/analytics.
-                        </li>
-                        <li>
-                          Detect/prevent fraud and ensure security/compliance.
-                        </li>
-                        <li>
-                          With your consent: send marketing/newsletters (you can
-                          opt out anytime).
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 4: Cookies & Similar Technologies -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFour">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFour"
-                      aria-expanded="false"
-                      aria-controls="collapseFour"
-                    >
-                      4. Cookies & Similar Technologies
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFour"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFour"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        We use cookies, pixels, and local storage to remember
-                        preferences, keep your cart, and analyze traffic.
-                      </p>
-                      <ul>
-                        <li>
-                          <strong>Essential:</strong> required for core
-                          functionality.
-                        </li>
-                        <li>
-                          <strong>Performance/Analytics:</strong> help us
-                          improve the site.
-                        </li>
-                        <li>
-                          <strong>Marketing:</strong> used to deliver/measure
-                          promotions.
-                        </li>
-                      </ul>
-                      <p class="mb-0">
-                        You can control cookies via your browser settings. Some
-                        features may not work without them.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 5: Sharing & Disclosure -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFive">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFive"
-                      aria-expanded="false"
-                      aria-controls="collapseFive"
-                    >
-                      5. Sharing & Disclosure
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFive"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFive"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <ul class="mb-0">
-                        <li>
-                          <strong>Service Providers:</strong> payment
-                          processors, shipping, analytics, hosting—only what’s
-                          necessary to perform services.
-                        </li>
-                        <li>
-                          <strong>Legal & Safety:</strong> to comply with law,
-                          enforce terms, or protect rights and safety.
-                        </li>
-                        <li>
-                          <strong>Business Transfers:</strong> related to a
-                          merger, acquisition, or asset sale.
-                        </li>
-                        <li>
-                          <strong>No selling of personal information</strong> in
-                          the common sense; if we ever engage in “sharing” as
-                          defined by law, we’ll provide opt-out mechanisms.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 6: Data Retention -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSix">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSix"
-                      aria-expanded="false"
-                      aria-controls="collapseSix"
-                    >
-                      6. Data Retention
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSix"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSix"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="mb-0">
-                        We keep personal information only as long as needed for
-                        the purposes in this Policy (e.g., to fulfill orders,
-                        meet legal/accounting requirements), then delete or
-                        anonymize it.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 7: Your Privacy Rights -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSeven">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSeven"
-                      aria-expanded="false"
-                      aria-controls="collapseSeven"
-                    >
-                      7. Your Privacy Rights (US/CA/EU/UK)
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSeven"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSeven"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <ul>
-                        <li>
-                          Access, correct, or delete personal information.
-                        </li>
-                        <li>Opt out of marketing communications.</li>
-                        <li>
-                          Limit or object to certain processing; withdraw
-                          consent (where applicable).
-                        </li>
-                        <li>Data portability in certain cases.</li>
-                        <li>
-                          California residents: rights under CCPA/CPRA,
-                          including the right to know, delete, correct, and opt
-                          out of “selling”/“sharing.”
-                        </li>
-                        <li>
-                          EU/UK residents: rights under GDPR, including to lodge
-                          a complaint with a supervisory authority.
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 8: Security -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingEight">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseEight"
-                      aria-expanded="false"
-                      aria-controls="collapseEight"
-                    >
-                      8. Security
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseEight"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingEight"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="mb-0">
-                        We use administrative, technical, and physical
-                        safeguards to protect personal information. No method of
-                        transmission or storage is 100% secure.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- 9: 9: Children’s Privacy -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingNine">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseNine"
-                      aria-expanded="false"
-                      aria-controls="collapseNine"
-                    >
-                      9. Children’s Privacy
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseNine"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingNine"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p class="mb-0">
-                        Our site is not directed to children under 13 (or the
-                        age defined by local law). We do not knowingly collect
-                        data from children.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <!-- 10: Changes & Contact -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingTen">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseTen"
-                      aria-expanded="false"
-                      aria-controls="collapseTen"
-                    >
-                      10. Changes to This Policy & Contact Us
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseTen"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingTen"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        We may update this Policy from time to time. When we do,
-                        we’ll revise the “Last updated” date above and post the
-                        new version here.
-                      </p>
-                      <p class="mb-0">
-                        <strong>Contact:</strong> [BRAND_NAME]
-                        <a href="mailto:[CONTACT_EMAIL]"
-                          >[CONTACT_EMAIL]</a
-                        >
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="py-3 bg-white footer-copyright">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-8">
-            <span class="me-3 small"
-              >©2025 <b class="text-dark">[BRAND_NAME]</b>. All rights reserved
-            </span>
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="about.html"
-              >About</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="faq.html"
-              >FAQ</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="terms.html"
-              >Terms of Conditions</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="privacy.html"
-              >Privacy Policy</a
-            >
-          </div>
-          <div class="col-md-4 text-end hide-on-mobile">
-            <a
-              target="_blank"
-              href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-instagram-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-facebook-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://x.com/[X_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-twitter-fill fs-5"></i>
-            </a>
-            <!--
-            <a
-              target="_blank"
-              href="#"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-youtube-fill fs-5"></i>
-            </a>
-          -->
-            <a
-              target="_blank"
-              href="https://github.com/d-velopr"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-github-fill fs-5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bootstrap Bundle Js -->
-    <script src="vender/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Js -->
-    <script src="js/script.js"></script>
+    <div id="site-footer"></div>
   </body>
 </html>

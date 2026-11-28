@@ -1,587 +1,65 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="img/logo.svg" />
-    <title>[BRAND_NAME] | Terms of Conditions</title>
-    <meta name="description" content="[SITE_DESCRIPTION]" />
-    <meta name="keywords" content="[SITE_KEYWORDS]" />
-    <!-- Bootstrap Css -->
-    <link rel="stylesheet" href="vender/bootstrap/css/bootstrap.min.css" />
-    <!-- Remix Icons -->
-    <link rel="stylesheet" href="vender/remixicon/remixicon.css" />
-    <!-- Swiper Slider Css -->
-    <link rel="stylesheet" href="vender/swiper-js/swiper-bundle.min.css" />
-    <!-- Custom Css -->
-    <link rel="stylesheet" href="css/style.css" />
-    <!-- Favicon and Touch Icons -->
-    <link
-      rel="apple-touch-icon"
-      sizes="57x57"
-      href="img/fav/apple-icon-57x57.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="60x60"
-      href="img/fav/apple-icon-60x60.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="72x72"
-      href="img/fav/apple-icon-72x72.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="76x76"
-      href="img/fav/apple-icon-76x76.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="114x114"
-      href="img/fav/apple-icon-114x114.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="120x120"
-      href="img/fav/apple-icon-120x120.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="144x144"
-      href="img/fav/apple-icon-144x144.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="152x152"
-      href="img/fav/apple-icon-152x152.png"
-    />
-    <link
-      rel="apple-touch-icon"
-      sizes="180x180"
-      href="img/fav/apple-icon-180x180.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="192x192"
-      href="img/fav/android-icon-192x192.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="32x32"
-      href="img/fav/favicon-32x32.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="96x96"
-      href="img/fav/favicon-96x96.png"
-    />
-    <link
-      rel="icon"
-      type="image/png"
-      sizes="16x16"
-      href="img/fav/favicon-16x16.png"
-    />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terms | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
     <link rel="manifest" href="img/fav/manifest.json" />
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta
-      name="msapplication-TileImage"
-      content="img/fav/ms-icon-144x144.png"
-    />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
   </head>
-  <body>
-    <!-- navbar -->
-    <nav
-      class="navbar navbar-expand-lg osahan-nav p-0 border-bottom navbar-dark"
-    >
-      <div class="container-fluid px-3">
-        <a class="navbar-brand py-3 pe-3 border-end" href="index.html">
-          <img src="img/logo.svg" alt="logo" class="img-fluid logo" />
-        </a>
+  <body data-page="terms">
+    <div id="site-header"></div>
 
-        <!-- Nav Links -->
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
-          <ul class="navbar-nav me-auto mb-2 mb-lg-0 osahan-nav-navbar-nav">
-            <!-- Shop -->
-            <li class="nav-item">
-              <a class="nav-link active text-uppercase" href="index.html"
-                >Shop</a
-              >
-            </li>
+    <main id="main">
+      <article class="prose">
+        <h1>Terms and conditions</h1>
+        <p class="meta">Last updated: [TERMS_UPDATED_DATE]</p>
+        <p>These terms cover your use of realgsta.com and any purchase you make from REALGSTA. By using the site or buying from us, you agree to them.</p>
+        <h2>Eligibility</h2>
+        <p>You must be at least 18 years old, or have a parent or guardian's consent, to buy from this site.</p>
+        <h2>Orders and payment</h2>
+        <p>All orders depend on availability. One-of-one pieces can only be sold once; if two orders arrive for the same piece, the first completed payment gets it and any other is refunded in full. Payment is taken in full at checkout through our payment processor, Stripe.</p>
+        <h2>Prices</h2>
+        <p>Prices are in US dollars. The price you pay is the one shown on the Stripe checkout page. Shipping and any tax are shown there before you pay.</p>
+        <h2>Shipping and delivery</h2>
+        <p data-site="shipping"></p>
+        <p>Delivery times are estimates. We aren't responsible for delays caused by carriers or customs.</p>
+        <h2>Returns and refunds</h2>
+        <p data-site="returns"></p>
+        <h2>Hand-made variation</h2>
+        <p>Airbrushed pieces are painted by hand. Small differences in color and line from the photos are part of the piece, not a defect.</p>
+        <h2>Intellectual property</h2>
+        <p>The REALGSTA name, designs, photos and site content belong to REALGSTA. Don't copy, reproduce or distribute them without permission.</p>
+        <h2>Limitation of liability</h2>
+        <p>To the extent the law allows, we aren't liable for indirect or consequential damages from using this site or our products.</p>
+        <h2>Privacy</h2>
+        <p>How we handle your information is covered in our <a href="privacy.html">privacy policy</a>.</p>
+        <h2>Governing law</h2>
+        <p>These terms are governed by the laws of California, USA. Disputes will be resolved in the courts of that state.</p>
+        <h2>Changes</h2>
+        <p>We may update these terms. Changes are posted on this page with a new date.</p>
+        <h2>Contact</h2>
+        <p>Questions about these terms: <span data-site="email"></span></p>
+      </article>
+    </main>
 
-            <!-- Pre-Order -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="pre-orders.html"
-                id="pagesDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Pre-Order
-              </a>
-            </li>
-
-            <!-- Contact -->
-            <li class="nav-item">
-              <a
-                class="nav-link text-uppercase"
-                href="contact.html"
-                id="linksDropdown"
-                role="button"
-                aria-expanded="false"
-              >
-                Contact
-              </a>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Socials -->
-        <div class="col-md-4 text-end" style="margin-right: 10px">
-          <a
-            target="_blank"
-            href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-instagram-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-facebook-fill fs-5"></i>
-          </a>
-          <a
-            target="_blank"
-            href="https://x.com/[X_HANDLE]"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-twitter-fill fs-5"></i>
-          </a>
-          <!--
-          <a
-            target="_blank"
-            href="#"
-            class="btn social-btn btn-sm text-decoration-none"
-          >
-            <i class="ri-youtube-fill fs-5"></i>
-          </a>
-        --></div>
-
-        <!-- Mobile Toggle -->
-        <button
-          class="navbar-toggler border-0 shadow-none"
-          type="button"
-          data-bs-toggle="collapse"
-          data-bs-target="#navbarSupportedContent"
-          aria-controls="navbarSupportedContent"
-          aria-expanded="false"
-          aria-label="Toggle navigation"
-        >
-          <i class="ri-menu-3-line text-dark"></i>
-        </button>
-      </div>
-    </nav>
-    <!-- Body -->
-    <div class="py-5">
-      <div class="container px-5">
-        <div class="rounded-3 py-5 px-md-5">
-          <div class="text-center mb-5">
-            <div
-              class="feature bg-dark bg-gradient text-white rounded-3 mb-3 rounded-circle"
-            >
-              <i class="ri-questionnaire-line"></i>
-            </div>
-            <h1 class="fw-bold">Terms of Conditions</h1>
-            <p class="lead fw-normal mb-0">
-              Usage of <strong>[BRAND_NAME]</strong> is Governed by These Terms
-            </p>
-          </div>
-          <div class="row gx-5 justify-content-center">
-            <div class="col-lg-9 col-xl-8">
-              <div
-                class="accordion rounded-0 overflow-hidden p-2 bg-white"
-                id="accordionExample"
-              >
-                <!-- Terms 1 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingOne">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseOne"
-                      aria-expanded="true"
-                      aria-controls="collapseOne"
-                    >
-                      Introduction
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseOne"
-                    class="accordion-collapse collapse show rounded-0"
-                    aria-labelledby="headingOne"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        These Terms & Conditions govern your use of our website
-                        and services. By accessing or purchasing from our site,
-                        you agree to be bound by these terms.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 2 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingTwo">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseTwo"
-                      aria-expanded="false"
-                      aria-controls="collapseTwo"
-                    >
-                      Eligibility
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseTwo"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingTwo"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        To use our services, you must be at least 18 years old
-                        or have the consent of a parent or guardian.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 3 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingThree">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseThree"
-                      aria-expanded="false"
-                      aria-controls="collapseThree"
-                    >
-                      Orders & Payments
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseThree"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingThree"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        All orders are subject to availability. Payment must be
-                        made in full at checkout using approved payment methods.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 4 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFour">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFour"
-                      aria-expanded="false"
-                      aria-controls="collapseFour"
-                    >
-                      Shipping & Delivery
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFour"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFour"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        Delivery times are estimates only. We are not
-                        responsible for delays caused by carriers or customs.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 5 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingFive">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseFive"
-                      aria-expanded="false"
-                      aria-controls="collapseFive"
-                    >
-                      Returns & Refunds
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseFive"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingFive"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        Items may be returned within 30 days in unused
-                        condition. Refunds are processed to the original payment
-                        method.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 6 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSix">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSix"
-                      aria-expanded="false"
-                      aria-controls="collapseSix"
-                    >
-                      Intellectual Property
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSix"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSix"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        All content, logos, and designs are our intellectual
-                        property. You may not copy, reproduce, or distribute
-                        without permission.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 7 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingSeven">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseSeven"
-                      aria-expanded="false"
-                      aria-controls="collapseSeven"
-                    >
-                      Limitation of Liability
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseSeven"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingSeven"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        We are not liable for indirect or consequential damages
-                        arising from use of our website or products.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 8 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingEight">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseEight"
-                      aria-expanded="false"
-                      aria-controls="collapseEight"
-                    >
-                      Privacy Policy
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseEight"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingEight"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        We respect your privacy and protect your personal data
-                        in accordance with our Privacy Policy.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- Terms 9 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingNine">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseNine"
-                      aria-expanded="false"
-                      aria-controls="collapseNine"
-                    >
-                      Governing Law
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseNine"
-                    class="accordion-collapse collapse rounded-0"
-                    aria-labelledby="headingNine"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        These Terms are governed by the laws of CA, USA . Any
-                        disputes will be resolved in the courts of that
-                        jurisdiction.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-                <!-- Terms 10 -->
-                <div class="accordion-item rounded-0">
-                  <h3 class="accordion-header" id="headingTen">
-                    <button
-                      class="text-black bg-light shadow-none accordion-button collapsed fw-bold rounded-0"
-                      type="button"
-                      data-bs-toggle="collapse"
-                      data-bs-target="#collapseTen"
-                      aria-expanded="false"
-                      aria-controls="collapseTen"
-                    >
-                      Changes to Terms
-                    </button>
-                  </h3>
-                  <div
-                    id="collapseTen"
-                    class="accordion-collapse collapse"
-                    aria-labelledby="headingTen"
-                    data-bs-parent="#accordionExample"
-                  >
-                    <div class="accordion-body">
-                      <p>
-                        We reserve the right to modify these Terms & Conditions
-                        at any time. Updates will be posted on this page.
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="py-3 bg-white footer-copyright">
-      <div class="container">
-        <div class="row align-items-center">
-          <div class="col-md-8">
-            <span class="me-3 small"
-              >©2025 <b class="text-dark">[BRAND_NAME]</b>. All rights reserved
-            </span>
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="about.html"
-              >About</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="faq.html"
-              >FAQ</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="terms.html"
-              >Terms of Conditions</a
-            >
-            <a
-              class="text-black-50 small mx-3 text-decoration-none"
-              href="privacy.html"
-              >Privacy Policy</a
-            >
-          </div>
-          <div class="col-md-4 text-end hide-on-mobile">
-            <a
-              target="_blank"
-              href="https://www.instagram.com/[INSTAGRAM_HANDLE]/"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-instagram-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://www.facebook.com/[FACEBOOK_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-facebook-fill fs-5"></i>
-            </a>
-            <a
-              target="_blank"
-              href="https://x.com/[X_HANDLE]"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-twitter-fill fs-5"></i>
-            </a>
-            <!--
-            <a
-              target="_blank"
-              href="#"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-youtube-fill fs-5"></i>
-            </a>
-          -->
-            <a
-              target="_blank"
-              href="https://github.com/d-velopr"
-              class="btn social-btn btn-sm text-decoration-none"
-            >
-              <i class="ri-github-fill fs-5"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Bootstrap Bundle Js -->
-    <script src="vender/bootstrap/js/bootstrap.bundle.min.js"></script>
-    <!-- Custom Js -->
-    <script src="js/script.js"></script>
+    <div id="site-footer"></div>
   </body>
 </html>

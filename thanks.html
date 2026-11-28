@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Order received | REALGSTA</title>
+    <meta name="description" content="REALGSTA: hand-airbrushed G$tar trucker hats and outerwear. Every hat is one of one." />
+    <link rel="icon" href="img/fav/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="img/fav/favicon-32x32.png" />
+    <link rel="apple-touch-icon" href="img/fav/apple-icon-180x180.png" />
+    <link rel="manifest" href="img/fav/manifest.json" />
+    <meta name="theme-color" content="#ffffff" />
+    <script>
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/catalog.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script src="js/store.js" defer></script>
+  </head>
+  <body data-page="thanks">
+    <div id="site-header"></div>
+
+    <main id="main">
+      <div class="prose">
+        <h1>Order received</h1>
+        <p class="lede">Thanks for buying from REALGSTA. Stripe has emailed your receipt, and we'll send tracking when your order ships.</p>
+        <p>Questions about your order? <a href="contact.html">Contact us</a> with the email you used at checkout.</p>
+        <p><a class="btn" href="shop.html">Keep shopping</a></p>
+      </div>
+    </main>
+
+    <div id="site-footer"></div>
+  </body>
+</html>
