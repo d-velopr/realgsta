@@ -50,7 +50,6 @@
 
   const header = `
     <a class="skip-link" href="#main">Skip to content</a>
-    <p class="announce">${esc(S.announcement)}</p>
     <header class="site-header">
       <div class="header-inner">
         <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="drawer">${icon.menu}</button>

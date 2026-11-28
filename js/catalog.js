@@ -15,7 +15,6 @@
 window.SITE = {
   name: "REALGSTA",
   url: "https://realgsta.com",
-  announcement: "Every hat is airbrushed by hand. When one sells, it's gone.",
   currency: "USD",
 
   email: "[CONTACT_EMAIL]",

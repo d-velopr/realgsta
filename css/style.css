@@ -11,8 +11,6 @@
   --wash: #f2f2f2;
   --sold: #a3a3a3;
   --btn-hover: #2a2a2a;
-  --announce-bg: #000000;
-  --announce-ink: #ffffff;
   --ok: #1d6b3a;
   --error: #b3261e;
 
@@ -38,8 +36,6 @@
     --wash: #161616;
     --sold: #5e5e5e;
     --btn-hover: #d6d6d6;
-    --announce-bg: #1c1c1c;
-    --announce-ink: #ffffff;
     --ok: #6fd39a;
     --error: #ff7a6e;
 }
@@ -53,8 +49,6 @@
   --wash: #161616;
   --sold: #5e5e5e;
   --btn-hover: #d6d6d6;
-  --announce-bg: #1c1c1c;
-  --announce-ink: #ffffff;
   --ok: #6fd39a;
   --error: #ff7a6e;
 }
@@ -225,15 +219,7 @@ h3 {
 
 /* ---------- Header ---------- */
 #site-header {
-  min-height: calc(var(--header-h) + 34px);
-}
-.announce {
-  margin: 0;
-  background: var(--announce-bg);
-  color: var(--announce-ink);
-  text-align: center;
-  font-size: 12px;
-  padding: 8px var(--gutter);
+  min-height: var(--header-h);
 }
 .site-header {
   position: sticky;
@@ -429,7 +415,7 @@ h3 {
 }
 .hero img {
   width: 100%;
-  height: calc(100svh - var(--header-h) - 34px);
+  height: calc(100svh - var(--header-h));
   min-height: 480px;
   max-height: 980px;
   object-fit: cover;
