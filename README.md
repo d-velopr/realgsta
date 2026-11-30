@@ -1,6 +1,6 @@
 # REALGSTA storefront
 
-Static storefront for **realgsta.com**: hand-airbrushed G$tar trucker hats (each one of one) and the G$tar puffer jacket.
+Static storefront for **realgsta.com**: hand-airbrushed G$ta trucker hats (each one of one) and the G$ta puffer jacket.
 Plain HTML, CSS and JavaScript, served by a small Node.js server with no dependencies. No build step.
 Checkout is Stripe Payment Links.
 
