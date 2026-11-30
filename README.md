@@ -144,7 +144,7 @@ grep -rnoE '\[[A-Z_]+\]' --include='*.html' --include='*.js' .
 | `[CONTACT_EMAIL]` | `js/catalog.js` | Support email. Shown on contact, terms and privacy |
 | `[INSTAGRAM_HANDLE]` | `js/catalog.js` | Username, no `@`. The Instagram icon and links only appear once this is set |
 | `[FORM_ENDPOINT_URL]` | `js/catalog.js` | POST endpoint for the contact form (e.g. a Google Apps Script `/exec` URL or Formspree) |
-| `[GA_MEASUREMENT_ID]` | `js/catalog.js` | Google Analytics 4 ID. Analytics stays off until it's set |
+| `[GA_MEASUREMENT_ID]` | `js/catalog.js` | Google Analytics 4 ID. Analytics stays off until it's set, then loads only for visitors who press Accept on the consent card (`js/layout.js`) |
 | `[SHIP_FROM_LOCATION]`, `[PROCESSING_DAYS]` | `js/catalog.js` → `shipping` | Shown on every product page, the FAQ and the terms |
 | `[RETURN_POLICY]` | `js/catalog.js` → `returns` | Shown on every product page, the FAQ and the terms. Decide whether one-of-one hats are final sale |
 | `[PUFFER_FIT_NOTE]` | `faq.html` | How the puffer fits (true to size, runs big, etc.) |
@@ -169,7 +169,7 @@ thanks.html       Where Stripe sends buyers after paying
 404.html
 css/style.css     All styles
 js/catalog.js     Products + site settings (the file you edit)
-js/layout.js      Shared header, mobile menu, footer, analytics
+js/layout.js      Shared header, mobile menu, footer, consent card, analytics
 js/store.js       Renders the strip, grid, product page; contact form
 img/products/     Product photos (EXIF/GPS stripped)
 img/logo/         Gsta script logo

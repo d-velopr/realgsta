@@ -189,6 +189,79 @@ h3 {
 .btn-block {
   width: 100%;
 }
+/* Same size as .btn, hollow: the equal-weight second choice */
+.btn-outline {
+  background: transparent;
+  color: var(--ink);
+}
+.btn-outline:hover {
+  background: var(--wash);
+  border-color: var(--ink);
+}
+/* A button that looks like a plain text link (e.g. "Cookie settings" in the footer) */
+.link-btn {
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+.link-btn:hover {
+  color: var(--ink);
+}
+
+/* ---------- Consent gate ----------
+   Centered card over a dimmed, frozen page. The page behind is inert (showModal) and
+   can't scroll (body.no-scroll) until Accept or Reject. */
+.gate {
+  width: min(420px, calc(100% - 2 * var(--gutter)));
+  max-height: calc(100svh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: 16px;
+  overflow: auto;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.gate::backdrop {
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+}
+.gate-img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.gate-body {
+  padding: 22px 22px 24px;
+}
+.gate-body p {
+  margin: 0 0 20px;
+  color: var(--mute);
+}
+.gate-body p .text-link {
+  color: var(--ink);
+}
+.gate-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gate[open] {
+    animation: gate-in 0.22s ease-out;
+  }
+}
+@keyframes gate-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
 .text-link {
   font-weight: 600;
   border-bottom: 1px solid currentColor;

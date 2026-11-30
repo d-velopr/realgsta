@@ -1,4 +1,4 @@
-/* Shared header, menu drawer and footer for every page, plus optional analytics. */
+/* Shared header, menu drawer and footer for every page, the consent gate, and optional analytics. */
 (function () {
   const S = window.SITE;
   const P = window.PRODUCTS || [];
@@ -120,7 +120,7 @@
         </div>
         ${igUrl ? `<div><h2>Follow</h2><a href="${igUrl}" target="_blank" rel="noopener">Instagram</a></div>` : ""}
       </div>
-      <p class="footer-legal">&copy; ${year} ${S.name}. All rights reserved.</p>
+      <p class="footer-legal">&copy; ${year} ${S.name}. All rights reserved. <button class="link-btn" type="button" data-consent-open>Cookie settings</button></p>
     </footer>`;
 
   const h = document.getElementById("site-header");
@@ -188,17 +188,108 @@
   media.addEventListener("change", syncTheme);
   syncTheme();
 
-  // Google Analytics, only once a real ID is set in catalog.js
+  /* ---------- Consent gate ----------
+     A card that freezes the page until the visitor accepts or rejects. Nothing optional
+     (analytics today, anything else later) loads until it's accepted.
+     To gate something new: add its name to CONSENT_CATEGORIES, then wrap its loader in
+     window.CONSENT.whenGranted("name", () => { ... }).
+     Bump CONSENT_VERSION whenever the categories change, so everyone is asked again. */
+  const CONSENT_KEY = "consent";
+  const CONSENT_VERSION = 1;
+  const CONSENT_CATEGORIES = ["analytics"];
+  const waiting = {}; // category -> loaders to run once it's granted
+
+  function readConsent() {
+    try {
+      const c = JSON.parse(localStorage.getItem(CONSENT_KEY));
+      return c && c.v === CONSENT_VERSION ? c : null;
+    } catch (e) {
+      return null;
+    }
+  }
+  let consent = readConsent();
+
+  function runGranted() {
+    CONSENT_CATEGORIES.forEach((cat) => {
+      if (!consent || !consent[cat] || !waiting[cat]) return;
+      waiting[cat].splice(0).forEach((fn) => fn());
+    });
+  }
+
+  function saveConsent(accepted) {
+    const hadAnalytics = !!(consent && consent.analytics);
+    consent = { v: CONSENT_VERSION, at: new Date().toISOString() };
+    CONSENT_CATEGORIES.forEach((cat) => (consent[cat] = accepted));
+    try {
+      localStorage.setItem(CONSENT_KEY, JSON.stringify(consent));
+    } catch (e) {}
+    // Taking consent back can't unload a script that's already running; a reload does.
+    if (hadAnalytics && !accepted) location.reload();
+    else runGranted();
+  }
+
+  window.CONSENT = {
+    granted: (cat) => !!(consent && consent[cat]),
+    whenGranted(cat, fn) {
+      (waiting[cat] = waiting[cat] || []).push(fn);
+      runGranted();
+    },
+    open: () => openGate(),
+  };
+
+  let gate = null;
+  function openGate() {
+    if (!gate) {
+      gate = document.createElement("dialog");
+      gate.className = "gate";
+      gate.setAttribute("aria-label", "Cookie consent"); // no visible title, so screen readers get this name
+      gate.setAttribute("aria-describedby", "gate-text");
+      gate.innerHTML = `
+        <img class="gate-img" src="img/consent/hats-cash.jpg" alt="Six airbrushed trucker hats piled with hundred-dollar bills" width="1000" height="1000">
+        <div class="gate-body">
+          <p id="gate-text">We'd like to use analytics cookies to see which pieces get looked at, so we know what to make next. Nothing is tracked unless you accept. <a class="text-link" href="privacy.html">Privacy</a></p>
+          <div class="gate-actions">
+            <button class="btn" type="button" data-consent="accept">Accept</button>
+            <button class="btn btn-outline" type="button" data-consent="reject">Reject</button>
+          </div>
+        </div>`;
+      // Escape doesn't dismiss it: the visitor picks one of the two buttons. (Some browsers
+      // close it on a second Escape anyway; then nothing is saved and it's asked again next page.)
+      gate.addEventListener("cancel", (e) => e.preventDefault());
+      gate.addEventListener("close", () => document.body.classList.remove("no-scroll"));
+      gate.querySelectorAll("[data-consent]").forEach((b) =>
+        b.addEventListener("click", () => {
+          gate.close();
+          saveConsent(b.dataset.consent === "accept");
+        })
+      );
+      document.body.appendChild(gate);
+    }
+    if (gate.open) return;
+    document.body.classList.add("no-scroll");
+    gate.showModal(); // showModal makes everything behind it inert
+    gate.querySelector('[data-consent="accept"]').focus();
+  }
+
+  // Footer "Cookie settings" reopens the card so the choice can be changed
+  document.querySelectorAll("[data-consent-open]").forEach((b) => b.addEventListener("click", openGate));
+
+  // Not on the Privacy page itself, so the policy can be read before choosing
+  if (!consent && page !== "privacy" && typeof HTMLDialogElement === "function") openGate();
+
+  // Google Analytics: only once a real ID is set in catalog.js AND the visitor accepted
   if (!isPlaceholder(S.gaId)) {
-    const s = document.createElement("script");
-    s.async = true;
-    s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(S.gaId)}`;
-    document.head.appendChild(s);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
-      dataLayer.push(arguments);
-    };
-    gtag("js", new Date());
-    gtag("config", S.gaId);
+    window.CONSENT.whenGranted("analytics", () => {
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(S.gaId)}`;
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        dataLayer.push(arguments);
+      };
+      gtag("js", new Date());
+      gtag("config", S.gaId);
+    });
   }
 })();
