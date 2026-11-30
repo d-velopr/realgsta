@@ -557,16 +557,6 @@ h3 {
     overflow: visible;
   }
 }
-/* "Shop All" button, tucked just under the hero */
-.shop-all-bar {
-  display: flex;
-  justify-content: center;
-  padding: 24px var(--gutter) 0;
-}
-/* Wide, but never past the screen edge */
-.shop-all-bar .btn {
-  width: min(100%, 320px);
-}
 .strip-tile {
   scroll-snap-align: start;
 }
@@ -605,6 +595,16 @@ h3 {
 /* Space between the hat strip and the footer */
 .home-hats {
   padding-bottom: 72px;
+}
+/* Tighter gap between the hero and "Airbrushed Truckers" */
+.home-hats .section-head {
+  padding-top: 36px;
+}
+/* "Shop All" text link, centered under the hat strip */
+.shop-all-link {
+  margin: 0;
+  padding: 28px var(--gutter) 0;
+  text-align: center;
 }
 
 /* ---------- Shop ---------- */
