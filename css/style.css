@@ -530,17 +530,20 @@ h3 {
 .hero .hero-alt {
   display: none;
 }
-/* Hero video: the cream puffer turning, silent and looping. It takes the first photo's
-   place (full hero on phones, left half on desktop). With "reduce motion" on, the
-   photos show instead. */
+/* Hero video: the cream puffer turning, silent and looping. It fills the whole hero
+   on every screen size. With "reduce motion" on, the photos show instead (one on
+   phones, two side by side on desktop). */
 .hero video {
   display: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .hero video {
     display: block;
+    /* The clip is portrait, so a wide hero shows a horizontal band of it.
+       Keep that band on the G-star graphic rather than dead centre. */
+    object-position: 50% 55%;
   }
-  .hero > img:first-of-type {
+  .hero > img {
     display: none;
   }
 }
@@ -571,13 +574,50 @@ h3 {
 .hero-copy > :last-child {
   margin-bottom: 0;
 }
-@media (min-width: 768px) {
+/* Desktop video: the portrait clip is shown whole (not cropped) in the centre at its
+   own 9:16 shape, with one photo filling the space on each side. */
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .hero {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .hero > img,
+  .hero .hero-alt {
+    display: block;
+    grid-row: 1;
+  }
+  .hero > img:first-of-type {
+    grid-column: 1;
+  }
+  .hero video {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    aspect-ratio: 9 / 16;
+    object-position: 50% 50%;
+  }
+  /* Right side repeats the left photo. A pseudo-element can't hold an <img>, so it
+     draws the same file as a background (already loaded, so no extra request). The
+     second <img> in the markup stays for the reduced-motion layout. */
+  .hero .hero-alt {
+    display: none;
+  }
+  .hero::before {
+    content: "";
+    grid-column: 3;
+    grid-row: 1;
+    background: url("../img/products/puffer-front-2.jpg") center / cover no-repeat;
+    transform: scaleX(-1); /* mirrored, so the two sides face each other */
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: reduce) {
   .hero {
     grid-template-columns: 1fr 1fr;
   }
   .hero .hero-alt {
     display: block;
   }
+}
+@media (min-width: 768px) {
   .hero-copy {
     bottom: 48px;
   }

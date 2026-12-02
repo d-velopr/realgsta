@@ -140,7 +140,7 @@ grep -rnoE '\[[A-Z_]+\]' --include='*.html' --include='*.js' .
 | --- | --- | --- |
 | `[STRIPE_LINK_HAT_*]` | `js/catalog.js` | One Payment Link per hat, limited to 1 payment |
 | `[STRIPE_LINK_PUFFER_S]` … `_XXL` | `js/catalog.js` | One Payment Link per puffer size |
-| `price` values | `js/catalog.js` | **Currently placeholder prices ($45 hats, $160 puffer).** Set the real ones, and keep them matching Stripe. Stripe's price is what the customer actually pays. |
+| `price` values | `js/catalog.js` | Hats are set at $50. **The $160 puffer price is still a placeholder.** Set the real ones, and keep them matching Stripe. Stripe's price is what the customer actually pays. |
 | `[CONTACT_EMAIL]` | `js/catalog.js` | Support email. Shown on contact, terms and privacy |
 | `[INSTAGRAM_HANDLE]` | `js/catalog.js` | Username, no `@`. The Instagram icon and links only appear once this is set |
 | `[FORM_ENDPOINT_URL]` | `js/catalog.js` | POST endpoint for the contact form (e.g. a Google Apps Script `/exec` URL or Formspree) |
